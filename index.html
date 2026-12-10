@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Ruang Tenang — Tentang Seseorang yang Kamu Inginkan</title>
+    <title>Ruang Tenang — Numerologi & Refleksi Diri</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -215,7 +215,7 @@
 
             height: 100%;
 
-            width: 16.66%;
+            width: 14.28%;
 
             background: #87988E;
 
@@ -719,1041 +719,298 @@
 
     </style>
 </head>
-
-
 <body>
-
 <div class="ambient"></div>
-
-
 <main class="shell">
+  <header class="brand">
+    <div class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3C9 7 7 10.5 7 14a5 5 0 0 0 10 0c0-3.5-2-7-5-11Z"/><path d="M12 21v-5"/></svg></div>
+    <div class="eyebrow mb-2">Ruang Tenang</div>
+    <p class="text-sm text-[#89938E]">Numerologi, kepribadian, dan ruang kecil untuk memahami koneksi.</p>
+  </header>
 
-
-    <!-- =========================
-         BRAND
-    ========================== -->
-
-    <header class="brand">
-
-        <div class="brand-icon">
-
-            <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-            >
-
-                <path
-                    d="M12 3C9 7 7 10.5 7 14a5 5 0 0 0 10 0c0-3.5-2-7-5-11Z"
-                />
-
-                <path
-                    d="M12 21v-5"
-                />
-
-            </svg>
-
+  <section class="card">
+    <div class="progress-track"><div id="progress" class="progress" style="width:14.28%"></div></div>
+    <div class="content">
+      <div id="step-1" class="step active">
+        <div class="mb-10">
+          <div class="eyebrow mb-4">01 / 06 · Peta angka dirimu</div>
+          <h1 class="title mb-5">Setiap perjalanan punya<br>angka permulaannya.</h1>
+          <div class="description">
+            <p>Mulailah dari tanggal lahirmu. Dalam numerologi, angka tanggal lahir sering digunakan sebagai simbol untuk membaca tema perjalanan dan kecenderungan diri.</p>
+            <p class="mt-3">Anggap ini sebagai pengalaman refleksi yang ringan. Tidak ada jawaban benar atau salah.</p>
+          </div>
         </div>
+        <label for="birthDate" class="question block">Kapan kamu dilahirkan?</label>
+        <input id="birthDate" type="date" class="mt-4 w-full rounded-2xl p-4 bg-[#f1f4f1] text-[#35413C] border border-transparent focus:outline-none focus:border-[#cbd5cf]">
+        <label for="displayName" class="block mt-5 text-sm text-[#68746E]">Nama panggilan (opsional)</label>
+        <input id="displayName" type="text" maxlength="60" placeholder="Ingin dipanggil apa?" class="mt-2 w-full rounded-2xl p-4 bg-[#f1f4f1] text-[#35413C] border border-transparent focus:outline-none focus:border-[#cbd5cf]">
+        <p id="nudge-1" class="nudge">Masukkan tanggal lahirmu untuk melihat angka Life Path.</p>
+        <div class="button-row justify-end"><button onclick="attemptNext(1,2)" class="primary">Mulai membaca →</button></div>
+      </div>
 
-
-        <div class="eyebrow mb-2">
-            Ruang Tenang
+      <div id="step-2" class="step">
+        <div class="mb-10">
+          <div class="eyebrow mb-4">02 / 06 · Cara kamu melihat dunia</div>
+          <h1 class="title mb-5">Bagaimana kamu<br>biasanya mengambil keputusan?</h1>
+          <div class="description"><p>Setiap orang punya cara sendiri dalam memahami keadaan. Ada yang mengandalkan logika, intuisi, atau memberi ruang bagi perasaan.</p></div>
         </div>
+        <label for="q1" class="question block">Saat menghadapi pilihan penting, apa yang paling sering menjadi panduanmu?</label>
+        <textarea id="q1" rows="4" placeholder="Ceritakan apakah kamu lebih banyak mempertimbangkan fakta, mengikuti intuisi, mendengarkan perasaan, atau menggabungkan semuanya."></textarea>
+        <p id="nudge-2" class="nudge">Ceritakan sedikit tentang caramu mengambil keputusan.</p>
+        <div class="button-row"><button onclick="goToStep(1)" class="back">← Kembali</button><button onclick="attemptNext(2,3)" class="primary">Lanjut →</button></div>
+      </div>
 
-        <p class="text-sm text-[#89938E]">
-            Mengenali sosok yang kamu rindukan dan hubungan yang ingin kamu bangun.
-        </p>
-
-    </header>
-
-
-    <!-- =========================
-         JOURNAL CARD
-    ========================== -->
-
-    <section class="card">
-
-        <div class="progress-track">
-
-            <div
-                id="progress"
-                class="progress"
-            ></div>
-
+      <div id="step-3" class="step">
+        <div class="mb-10">
+          <div class="eyebrow mb-4">03 / 06 · Sisi emosionalmu</div>
+          <h1 class="title mb-5">Apa yang biasanya terjadi<br>saat hatimu terluka?</h1>
+          <div class="description"><p>Cara kita merespons kecewa sering memperlihatkan kebutuhan emosional yang belum sempat kita ungkapkan.</p></div>
         </div>
-
-
-        <div class="content">
-
-
-            <!-- ==================================================
-                 STEP 1 — PAUSE
-            =================================================== -->
-
-            <div
-                id="step-1"
-                class="step active"
-            >
-
-                <div class="mb-10">
-
-                    <div class="eyebrow mb-4">
-                        01 / 05 · Sosok yang kamu inginkan
-                    </div>
-
-
-                    <h1 class="title mb-5">
-                        Sebelum melangkah lebih jauh,<br>
-                        mari bicara tentang seseorang.
-                    </h1>
-
-
-                    <div class="description">
-
-                        <p>
-                            Ada kalanya seseorang terus terlintas di pikiran kita.
-                            Bisa jadi seseorang yang sudah kita kenal,
-                            seseorang dari masa lalu, atau sosok yang belum kita temui.
-                        </p>
-
-                        <p class="mt-3">
-                            Di ruang ini, kamu tidak perlu menyembunyikan
-                            perasaan atau berpura-pura baik-baik saja.
-                            Coba jujur pada dirimu sendiri tentang
-                            siapa yang ingin kamu hadirkan dalam hidupmu.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div>
-
-                    <label
-                        for="q1"
-                        class="question block"
-                    >
-                        Siapa yang sedang kamu inginkan hadir dalam hidupmu saat ini?
-                    </label>
-
-
-                    <textarea
-                        id="q1"
-                        rows="5"
-                        placeholder="Boleh seseorang yang sudah kamu kenal, seseorang dari masa lalu, atau sosok yang selama ini kamu bayangkan. Tidak harus menyebut nama."
-                    ></textarea>
-
-                    <p id="nudge-1" class="nudge">
-                        Tidak harus punya jawaban pasti. Ceritakan saja siapa yang muncul di pikiranmu.
-                    </p>
-
-                </div>
-
-
-                <div class="button-row justify-end">
-
-                    <button
-                        onclick="attemptNext(1, 2)"
-                        class="primary"
-                    >
-                        Lanjut →
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- ==================================================
-                 STEP 2 — UNTANGLE
-            =================================================== -->
-
-            <div
-                id="step-2"
-                class="step"
-            >
-
-                <div class="mb-10">
-
-                    <div class="eyebrow mb-4">
-                        02 / 05 · Apa yang membuatmu tertarik
-                    </div>
-
-
-                    <h1 class="title mb-5">
-                        Apa yang sebenarnya<br>
-                        membuatmu menginginkannya?
-                    </h1>
-
-
-                    <div class="description">
-
-                        <p>
-                            Ketertarikan bisa datang dari banyak hal: cara seseorang
-                            memperlakukanmu, kepribadiannya, kenangan,
-                            atau harapan tentang masa depan.
-                            menginginkannya.
-                        </p>
-
-                        <p class="mt-3">
-                            Coba bedakan sosok yang benar-benar kamu kenal
-                            dengan sosok yang mungkin selama ini kamu bayangkan.
-                            atau gambaran tentang seperti apa
-                            hidup yang “seharusnya”.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div>
-
-                    <label
-                        for="q2"
-                        class="question block"
-                    >
-                        Apa yang membuatmu tertarik atau merasa terhubung dengannya?
-                    </label>
-
-
-                    <textarea
-                        id="q2"
-                        rows="6"
-                        placeholder="Ceritakan sifat, sikap, momen, atau perasaan yang membuat sosok itu berarti bagimu."
-                    ></textarea>
-
-                    <p id="nudge-2" class="nudge">
-                        Kalau belum ada orang tertentu, tuliskan kualitas seseorang yang membuatmu merasa tertarik. "seharusnya", bukan karena kamu benar-benar mau.
-                    </p>
-
-                </div>
-
-
-                <div class="button-row">
-
-                    <button
-                        onclick="goToStep(1)"
-                        class="back"
-                    >
-                        ← Kembali
-                    </button>
-
-
-                    <button
-                        onclick="attemptNext(2, 3)"
-                        class="primary"
-                    >
-                        Lanjut →
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- ==================================================
-                 STEP 3 — WHAT MATTERS
-            =================================================== -->
-
-            <div
-                id="step-3"
-                class="step"
-            >
-
-                <div class="mb-10">
-
-                    <div class="eyebrow mb-4">
-                        03 / 05 · Hubungan yang kamu inginkan
-                    </div>
-
-
-                    <h1 class="title mb-5">
-                        Hubungan seperti apa<br>
-                        yang ingin kamu bangun?
-                    </h1>
-
-
-                    <div class="description">
-
-                        <p>
-                            Rasa suka saja belum tentu cukup untuk membangun hubungan.
-                            Kita juga perlu tahu bagaimana ingin diperlakukan, didengarkan, dan dihargai.
-                        </p>
-
-                        <p class="mt-3">
-                            Bayangkan hubungan yang sehat dan terasa aman bagimu.
-                            Bukan hubungan yang sempurna, melainkan hubungan
-                            tempat dua orang bisa tumbuh bersama.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div>
-
-                    <label
-                        for="q3"
-                        class="question block"
-                    >
-                        Apa yang paling kamu butuhkan dari sebuah hubungan agar kamu bisa merasa aman, dihargai, dan menjadi dirimu sendiri?
-                    </label>
-
-
-                    <textarea
-                        id="q3"
-                        rows="5"
-                        placeholder="Contoh: kejujuran, konsistensi, komunikasi, rasa aman, kasih sayang, ruang pribadi, atau saling mendukung."
-                    ></textarea>
-
-                    <p id="nudge-3" class="nudge">
-                        Tidak harus banyak. Sebutkan hal-hal yang benar-benar penting bagimu.
-                    </p>
-
-                </div>
-
-
-                <div class="button-row">
-
-                    <button
-                        onclick="goToStep(2)"
-                        class="back"
-                    >
-                        ← Kembali
-                    </button>
-
-
-                    <button
-                        onclick="attemptNext(3, 4)"
-                        class="primary"
-                    >
-                        Lanjut →
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- ==================================================
-                 STEP 4 — DIRECTION
-            =================================================== -->
-
-            <div
-                id="step-4"
-                class="step"
-            >
-
-                <div class="mb-10">
-
-                    <div class="eyebrow mb-4">
-                        04 / 05 · Saling memilih
-                    </div>
-
-
-                    <h1 class="title mb-5">
-                        Hubungan yang baik<br>
-                        bukan tentang mengejar sendirian.
-                    </h1>
-
-
-                    <div class="description">
-
-                        <p>
-                            Perasaanmu penting, tetapi perasaan orang lain juga.
-                            Hubungan yang sehat membutuhkan ketertarikan,
-                            kesiapan, dan usaha dari kedua pihak.
-                            
-                        </p>
-
-                        <p class="mt-3">
-                            Coba lihat dengan jujur: apakah sosok yang kamu inginkan
-                            juga tersedia dan ingin membangun hubungan
-                            yang sama denganmu?
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div>
-
-                    <label
-                        for="q4"
-                        class="question block"
-                    >
-                        Apa yang ingin kamu lakukan terhadap perasaan ini dengan tetap menghargai dirimu dan pilihan orang tersebut?
-                    </label>
-
-
-                    <textarea
-                        id="q4"
-                        rows="5"
-                        placeholder="Kamu boleh berharap, berbicara jujur, memberi ruang, atau memilih melangkah pergi."
-                    ></textarea>
-
-                    <p id="nudge-4" class="nudge">
-                        Perasaanmu layak didengarkan, tetapi batasan dan keputusan orang lain juga perlu dihormati.
-                    </p>
-
-                </div>
-
-
-                <div class="button-row">
-
-                    <button
-                        onclick="goToStep(3)"
-                        class="back"
-                    >
-                        ← Kembali
-                    </button>
-
-
-                    <button
-                        onclick="attemptNext(4, 5)"
-                        class="primary"
-                    >
-                        Lanjut →
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- ==================================================
-                 STEP 5 — ONE STEP
-            =================================================== -->
-
-            <div
-                id="step-5"
-                class="step"
-            >
-
-                <div class="mb-10">
-
-                    <div class="eyebrow mb-4">
-                        05 / 05 · Langkah untuk dirimu
-                    </div>
-
-
-                    <h1 class="title mb-5">
-                        Sekarang, apa satu hal<br>
-                        yang bisa kamu lakukan?
-                    </h1>
-
-
-                    <div class="description">
-
-                        <p>
-                            Kamu tidak harus menyelesaikan semuanya hari ini.
-                            Mulailah dari satu tindakan kecil yang menjaga
-                            hatimu sekaligus menghormati keadaan.
-                        </p>
-
-                        <p class="mt-3">
-                            Mungkin itu mengirim pesan dengan jujur, berhenti
-                            menunggu seseorang yang tidak tersedia,
-                            memperjelas batasan, atau membuka diri kembali.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div>
-
-                    <label
-                        for="q5"
-                        class="question block"
-                    >
-                        Apa satu langkah kecil yang ingin kamu ambil setelah refleksi ini?
-                    </label>
-
-
-                    <textarea
-                        id="q5"
-                        rows="5"
-                        placeholder="Pilih sesuatu yang sehat dan realistis untuk dirimu — apa pun hasilnya nanti."
-                    ></textarea>
-
-                    <p id="nudge-5" class="nudge">
-                        Tidak perlu terburu-buru. Satu langkah yang tulus sudah cukup.
-                    </p>
-
-                </div>
-
-
-                <div class="button-row">
-
-                    <button
-                        onclick="goToStep(4)"
-                        class="back"
-                    >
-                        ← Kembali
-                    </button>
-
-
-                    <button
-                        onclick="generateResult()"
-                        class="primary"
-                    >
-                        Simpan refleksi ♡
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- ==================================================
-                 STEP 6 — RESULT
-            =================================================== -->
-
-            <div
-                id="step-6"
-                class="step"
-            >
-
-                <div class="text-center mb-10">
-
-                    <div class="final-icon">
-
-                        <svg
-                            width="25"
-                            height="25"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.5"
-                        >
-
-                            <path
-                                d="M12 3C9 7 7 10.5 7 14a5 5 0 0 0 10 0c0-3.5-2-7-5-11Z"
-                            />
-
-                            <path
-                                d="M12 21v-5"
-                            />
-
-                        </svg>
-
-                    </div>
-
-
-                    <div class="eyebrow mb-3">
-                        Tentang hatimu
-                    </div>
-
-
-                    <h1 class="title text-2xl sm:text-3xl">
-                        Untuk sekarang,<br>
-                        kamu lebih memahami hatimu.
-                    </h1>
-
-                </div>
-
-
-                <article class="letter">
-
-
-                    <div class="result-block">
-                        <div class="result-label">Sosok yang kamu inginkan</div>
-                        <div class="result-text" id="result-direction">
-                            —
-                        </div>
-                    </div>
-
-
-                    <div class="result-block">
-                        <div class="result-label">Langkah berikutnya untuk dirimu</div>
-                        <div class="result-text" id="result-step">
-                            —
-                        </div>
-                    </div>
-
-
-                    <p class="mt-8">
-                        Kamu boleh menginginkan seseorang. Kamu juga boleh
-                        menginginkan hubungan yang hangat, jujur, dan saling memilih.
-                    </p>
-
-
-                    <p>
-                        Namun, jangan sampai keinginan untuk dicintai membuatmu
-                        mengabaikan kebutuhan dan harga dirimu sendiri.
-                        Kamu pantas mendapatkan hubungan yang hadir
-                        karena dua orang sama-sama menginginkannya.
-                    </p>
-
-
-                    <p>
-                        Kamu tidak bisa mengendalikan perasaan atau keputusan orang lain.
-                        Yang bisa kamu pilih adalah bersikap jujur, menjaga batasan, dan menentukan apa yang baik untuk dirimu.
-                    </p>
-
-
-                    <blockquote>
-                        “Cinta yang sehat tidak meminta kita kehilangan diri sendiri.”
-                        <br>
-                        <span style="font-style: normal; font-size: 14px; opacity: .8;"></span>
-                    </blockquote>
-
-
-                    <p class="mb-0">
-                        Semoga kamu bukan hanya menemukan seseorang yang kamu inginkan,
-                        tetapi juga hubungan yang saling memilih, saling menjaga, dan memberi ruang bagi kalian untuk bertumbuh.
-                    </p>
-
-                </article>
-
-                <p id="saved-note" class="saved-note">
-                    Refleksi ini tersimpan di perangkatmu, dan jawabanmu juga
-                    diteruskan ke pembuat ruang ini.
-                </p>
-
-
-                <div class="footer">
-
-                    Kamu tidak harus punya semua jawabannya hari ini.
-                    
-
-                    <br>
-
-                    <button
-                        onclick="newJournal()"
-                        class="new"
-                    >
-                        Mulai refleksi baru
-                    </button>
-
-                </div>
-
-            </div>
-
-
+        <label for="q2" class="question block">Ketika kecewa atau merasa tidak dimengerti, kamu cenderung bagaimana?</label>
+        <textarea id="q2" rows="4" placeholder="Misalnya memilih diam, menjauh sebentar, membicarakannya, atau mencoba memahami semuanya sendiri."></textarea>
+        <p id="nudge-3" class="nudge">Tidak perlu jawaban yang sempurna. Ceritakan respons yang paling dekat dengan dirimu.</p>
+        <div class="button-row"><button onclick="goToStep(2)" class="back">← Kembali</button><button onclick="attemptNext(3,4)" class="primary">Lanjut →</button></div>
+      </div>
+
+      <div id="step-4" class="step">
+        <div class="mb-10">
+          <div class="eyebrow mb-4">04 / 06 · Sebuah kehadiran</div>
+          <h1 class="title mb-5">Adakah sosok yang<br>belakangan ini terlintas?</h1>
+          <div class="description"><p>Terkadang ada seseorang yang hadir dalam pikiran lebih sering dari yang kita sadari. Bisa seseorang yang dekat, seseorang dari masa lalu, atau sosok yang belum pernah ditemui.</p><p class="mt-3">Kamu tidak perlu menyebut nama. Cukup ceritakan sejauh yang terasa nyaman.</p></div>
         </div>
+        <label for="q3" class="question block">Apakah ada seseorang yang akhir-akhir ini cukup sering kamu pikirkan?</label>
+        <textarea id="q3" rows="4" placeholder="Boleh ceritakan sedikit tentang sosok itu. Jika tidak ada orang tertentu, kamu juga bisa menggambarkan sosok yang ingin kamu kenal."></textarea>
+        <p id="nudge-4" class="nudge">Kamu boleh menjawab singkat, termasuk jika belum ada sosok tertentu.</p>
+        <div class="button-row"><button onclick="goToStep(3)" class="back">← Kembali</button><button onclick="attemptNext(4,5)" class="primary">Lanjut →</button></div>
+      </div>
 
-    </section>
+      <div id="step-5" class="step">
+        <div class="mb-10">
+          <div class="eyebrow mb-4">05 / 06 · Makna sebuah koneksi</div>
+          <h1 class="title mb-5">Apa yang membuat<br>sebuah koneksi terasa berarti?</h1>
+          <div class="description"><p>Ketertarikan bisa tumbuh dari karakter, percakapan, perhatian kecil, atau perasaan nyaman saat menjadi diri sendiri.</p></div>
+        </div>
+        <label for="q4" class="question block">Apa yang membuatmu tertarik atau merasa terhubung dengan seseorang itu?</label>
+        <textarea id="q4" rows="4" placeholder="Sifat, sikap, kenangan, percakapan, atau hal sederhana yang membekas."></textarea>
+        <p id="nudge-5" class="nudge">Tuliskan hal yang paling membekas bagimu.</p>
+        <div class="button-row"><button onclick="goToStep(4)" class="back">← Kembali</button><button onclick="attemptNext(5,6)" class="primary">Lanjut →</button></div>
+      </div>
 
+      <div id="step-6" class="step">
+        <div class="mb-10">
+          <div class="eyebrow mb-4">06 / 06 · Harapan hati</div>
+          <h1 class="title mb-5">Jika koneksi itu bertumbuh,<br>seperti apa rasanya?</h1>
+          <div class="description"><p>Bagian ini bukan tentang menebak perasaan orang lain. Ini tentang memahami hubungan seperti apa yang ingin kamu bangun dan bagaimana kamu ingin merasa di dalamnya.</p></div>
+        </div>
+        <label for="q5" class="question block">Apa yang paling kamu harapkan dari hubungan yang berarti bagimu?</label>
+        <textarea id="q5" rows="4" placeholder="Misalnya rasa aman, kejujuran, konsistensi, komunikasi, kesetiaan, atau tumbuh bersama."></textarea>
+        <p id="nudge-6" class="nudge">Ceritakan satu atau dua hal yang paling penting bagimu.</p>
+        <label for="q6" class="question block mt-6">Apa satu hal yang ingin kamu jaga dalam dirimu, apa pun arah hubungan itu nanti?</label>
+        <textarea id="q6" rows="3" placeholder="Batasan, ketenangan, harga diri, keberanian untuk jujur, atau hal lain."></textarea>
+        <p id="nudge-7" class="nudge">Satu kalimat sederhana juga cukup.</p>
+        <div class="button-row"><button onclick="goToStep(5)" class="back">← Kembali</button><button onclick="generateResult()" class="primary">Lihat pembacaanku ♡</button></div>
+      </div>
 
-    <div class="footer">
-
-        Ruang Tenang · ruang kecil untuk memahami perasaan,
-        mengenali keinginan, dan menjaga diri.
-
+      <div id="step-7" class="step">
+        <div class="text-center mb-10">
+          <div class="final-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3C9 7 7 10.5 7 14a5 5 0 0 0 10 0c0-3.5-2-7-5-11Z"/><path d="M12 21v-5"/></svg></div>
+          <div class="eyebrow mb-3">Ruang Tenang · Personal Reading</div>
+          <h1 class="title text-2xl sm:text-3xl">Sebuah ruang untuk<br>mengenal dirimu lebih dekat.</h1>
+        </div>
+        <article class="letter">
+          <div class="text-center mb-6">
+            <div class="result-label">Angka perjalananmu</div>
+            <div id="result-life-path" class="title text-3xl mt-2">Life Path —</div>
+            <div id="result-life-title" class="text-sm text-[#89938E] mt-2"></div>
+          </div>
+          <div class="result-block"><div class="result-label">Gambaran numerologi</div><div class="result-text" id="result-numerology"></div></div>
+          <div class="result-block"><div class="result-label">Pola kepribadian</div><div class="result-text" id="result-personality"></div></div>
+          <div class="result-block"><div class="result-label">Pola emosional</div><div class="result-text" id="result-emotion"></div></div>
+          <div class="result-block"><div class="result-label">Tentang koneksi yang terlintas</div><div class="result-text" id="result-connection"></div></div>
+          <div class="result-block"><div class="result-label">Hal yang mungkin sedang dicari hatimu</div><div class="result-text" id="result-heart"></div></div>
+          <blockquote id="result-quote">“Mengenal diri sendiri juga bagian dari perjalanan mencintai.”</blockquote>
+          <p class="text-sm mt-6">Bacaan ini adalah refleksi simbolis dari numerologi dan jawabanmu, bukan kepastian tentang masa depan atau isi hati orang lain.</p>
+        </article>
+        <p id="saved-note" class="saved-note">Refleksimu sudah dikirim untuk disimpan. Terima kasih sudah meluangkan waktu untuk dirimu sendiri.</p>
+        <div class="footer">Tidak semua hal harus ditemukan hari ini.<br><button onclick="newJournal()" class="new">Mulai refleksi baru</button></div>
+      </div>
     </div>
-
+  </section>
+  <div class="footer">Ruang Tenang · mengenali diri, memahami perasaan, dan merawat harapan.</div>
 </main>
 
-
 <script>
+  let currentStep = 1;
+  const totalSteps = 7;
+  const STORAGE_KEY = 'ruang-tenang:latest';
+  const textIds = ['q1','q2','q3','q4','q5','q6'];
 
-    let currentStep = 1;
+  function getFormData() {
+    const data = { birthDate: document.getElementById('birthDate').value, displayName: document.getElementById('displayName').value.trim() };
+    textIds.forEach(id => data[id] = document.getElementById(id).value.trim());
+    return data;
+  }
 
-    const totalSteps = 6;
+  function saveDraft() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(getFormData())); }
+    catch (err) { console.error('Gagal menyimpan draf:', err); }
+  }
 
-    const STORAGE_KEY = 'ruang-tenang:latest';
+  function loadDraft() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      ['birthDate','displayName'].concat(textIds).forEach(id => {
+        if (data[id] !== undefined) document.getElementById(id).value = data[id];
+      });
+    } catch (err) { /* Mulai dengan formulir kosong. */ }
+  }
 
+  function clearDraft() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+  }
 
-    /* =========================
-       PERSISTENCE (draf lokal di browser peserta)
-    ========================== */
-
-    function saveDraft() {
-
-        const data = {
-            q1: document.getElementById('q1').value,
-            q2: document.getElementById('q2').value,
-            q3: document.getElementById('q3').value,
-            q4: document.getElementById('q4').value,
-            q5: document.getElementById('q5').value,
-            updatedAt: new Date().toISOString()
-        };
-
-        try {
-
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-
-        } catch (err) {
-
-            console.error('Gagal menyimpan draf:', err);
-
-        }
-
+  function attemptNext(fromStep, toStep) {
+    const nudge = document.getElementById('nudge-' + fromStep);
+    if (fromStep === 1) {
+      const date = document.getElementById('birthDate');
+      if (!date.value) { nudge.classList.add('show'); date.focus(); return; }
+      if (new Date(date.value + 'T00:00:00') > new Date()) { nudge.textContent = 'Tanggal lahir tidak boleh berada di masa depan.'; nudge.classList.add('show'); date.focus(); return; }
+    } else {
+      const id = 'q' + (fromStep - 1);
+      const field = document.getElementById(id);
+      if (!field.value.trim()) { nudge.classList.add('show'); field.focus(); return; }
     }
+    if (nudge) nudge.classList.remove('show');
+    saveDraft();
+    goToStep(toStep);
+  }
 
+  function goToStep(step) {
+    if (step === currentStep) return;
+    const current = document.getElementById('step-' + currentStep);
+    const next = document.getElementById('step-' + step);
+    current.classList.remove('active');
+    current.classList.add('exit');
+    setTimeout(() => {
+      current.classList.remove('exit');
+      current.style.display = 'none';
+      next.style.display = 'block';
+      void next.offsetWidth;
+      next.classList.add('active');
+      currentStep = step;
+      document.getElementById('progress').style.width = ((step / totalSteps) * 100) + '%';
+      const focusable = next.querySelector('input, textarea');
+      if (focusable) setTimeout(() => focusable.focus(), 350);
+      saveDraft();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }, 280);
+  }
 
-    function loadDraft() {
-
-        try {
-
-            const raw = localStorage.getItem(STORAGE_KEY);
-
-            if (!raw) {
-                return;
-            }
-
-            const data = JSON.parse(raw);
-
-            ['q1', 'q2', 'q3', 'q4', 'q5'].forEach(id => {
-
-                if (data[id]) {
-                    document.getElementById(id).value = data[id];
-                }
-
-            });
-
-        } catch (err) {
-
-            // Belum ada draf tersimpan, mulai dari kosong.
-
-        }
-
+  function reduceNumber(number) {
+    while (number > 9 && number !== 11 && number !== 22 && number !== 33) {
+      number = String(number).split('').reduce((sum, digit) => sum + Number(digit), 0);
     }
+    return number;
+  }
 
+  function calculateLifePath(dateString) {
+    const digits = dateString.replace(/-/g, '').split('').reduce((sum, digit) => sum + Number(digit), 0);
+    return reduceNumber(digits);
+  }
 
-    function clearDraft() {
+  const readings = {
+    1: ['The Initiator','Angka 1 sering diasosiasikan dengan kemandirian, keberanian memulai, dan dorongan untuk menentukan arah sendiri. Tantangannya adalah memberi ruang bagi bantuan dan kedekatan.'],
+    2: ['The Harmonizer','Angka 2 melambangkan kepekaan, kerja sama, dan kebutuhan akan hubungan yang seimbang. Tantangannya adalah tetap menyuarakan kebutuhan diri, bukan hanya menjaga perasaan orang lain.'],
+    3: ['The Communicator','Angka 3 dikaitkan dengan ekspresi, kreativitas, dan kehangatan. Tantangannya adalah memberi tempat bagi perasaan yang lebih dalam, bukan hanya yang mudah diungkapkan.'],
+    4: ['The Builder','Angka 4 melambangkan kestabilan, ketekunan, dan kebutuhan akan fondasi yang jelas. Tantangannya adalah tetap lentur ketika hidup tidak berjalan sesuai rencana.'],
+    5: ['The Explorer','Angka 5 diasosiasikan dengan rasa ingin tahu, kebebasan, dan pengalaman baru. Tantangannya adalah menemukan keseimbangan antara ruang pribadi dan konsistensi.'],
+    6: ['The Nurturer','Angka 6 sering dikaitkan dengan kepedulian, tanggung jawab, dan kehangatan. Tantangannya adalah merawat diri sendiri sama baiknya dengan merawat orang lain.'],
+    7: ['The Seeker','Angka 7 melambangkan perenungan, rasa ingin tahu, dan pencarian makna. Tantangannya adalah tidak memendam semuanya sendirian dan memberi kesempatan untuk dipercaya.'],
+    8: ['The Achiever','Angka 8 diasosiasikan dengan tekad, daya tahan, dan orientasi pada tujuan. Tantangannya adalah mengizinkan diri untuk rentan dan menerima dukungan.'],
+    9: ['The Humanist','Angka 9 melambangkan empati, keluasan pandang, dan kepedulian. Tantangannya adalah memahami bahwa melepaskan juga bisa menjadi bentuk kasih pada diri sendiri.'],
+    11: ['The Intuitive','Angka master 11 sering diasosiasikan dengan intuisi dan kepekaan. Tantangannya adalah membedakan intuisi dari kekhawatiran, lalu mencari kejelasan melalui komunikasi.'],
+    22: ['The Master Builder','Angka master 22 dikaitkan dengan visi besar dan kemampuan membangun sesuatu secara bertahap. Tantangannya adalah tidak membebani diri dengan tuntutan untuk selalu kuat.'],
+    33: ['The Compassionate','Angka master 33 diasosiasikan dengan welas asih dan kepedulian. Tantangannya adalah menjaga batas yang sehat agar kebaikan tidak berubah menjadi pengorbanan diri.']
+  };
 
-        try {
+  function setResult(id, value) {
+    document.getElementById(id).textContent = value;
+  }
 
-            localStorage.removeItem(STORAGE_KEY);
+  async function submitReflection(lifePath, readingTitle) {
+    const data = getFormData();
+    data.lifePath = lifePath;
+    data.readingTitle = readingTitle;
+    data.submittedAt = new Date().toISOString();
+    try {
+      const response = await fetch('/api/submit', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(data)
+      });
+      if (!response.ok) console.error('Pengiriman refleksi gagal:', response.status);
+    } catch (err) { console.error('Gagal mengirim refleksi:', err); }
+  }
 
-        } catch (err) {
-
-            // Tidak ada draf untuk dihapus.
-
-        }
-
+  async function generateResult() {
+    const date = document.getElementById('birthDate').value;
+    if (!date) { goToStep(1); return; }
+    const required = [
+      ['q1','nudge-2'],['q2','nudge-3'],['q3','nudge-4'],
+      ['q4','nudge-5'],['q5','nudge-6'],['q6','nudge-7']
+    ];
+    for (const item of required) {
+      const field = document.getElementById(item[0]);
+      if (!field.value.trim()) {
+        const step = item[0] === 'q1' ? 2 : item[0] === 'q2' ? 3 : item[0] === 'q3' ? 4 : item[0] === 'q4' ? 5 : 6;
+        if (currentStep !== step) goToStep(step);
+        setTimeout(() => { document.getElementById(item[1]).classList.add('show'); field.focus(); }, 320);
+        return;
+      }
     }
-
-
-    /* =========================
-       KIRIM KE TELEGRAM (lewat serverless function)
-    ========================== */
-
-    async function submitReflection(direction, nextStep) {
-
-        const data = {
-            q1: document.getElementById('q1').value.trim(),
-            q2: document.getElementById('q2').value.trim(),
-            q3: document.getElementById('q3').value.trim(),
-            q4: document.getElementById('q4').value.trim(),
-            q5: document.getElementById('q5').value.trim(),
-            direction: direction,
-            nextStep: nextStep,
-            submittedAt: new Date().toISOString()
-        };
-
-        try {
-
-            await fetch('/api/submit', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
-            });
-
-        } catch (err) {
-
-            // Diam-diam gagal — jangan ganggu pengalaman peserta.
-            console.error('Gagal mengirim refleksi:', err);
-
-        }
-
-    }
-
-
-    /* =========================
-       VALIDATION (GENTLE NUDGE)
-    ========================== */
-
-    function attemptNext(fromStep, toStep) {
-
-        const textarea = document.getElementById(`q${fromStep}`);
-
-        const nudge = document.getElementById(`nudge-${fromStep}`);
-
-
-        if (textarea.value.trim().length === 0) {
-
-            nudge.classList.add('show');
-
-            textarea.focus();
-
-            return;
-
-        }
-
-        nudge.classList.remove('show');
-
-        goToStep(toStep);
-
-    }
-
-
-    /* =========================
-       NAVIGATION
-    ========================== */
-
-    function goToStep(step) {
-
-        if (step === currentStep) {
-            return;
-        }
-
-
-        const current =
-            document.getElementById(
-                `step-${currentStep}`
-            );
-
-
-        const next =
-            document.getElementById(
-                `step-${step}`
-            );
-
-
-        const progress =
-            document.getElementById(
-                'progress'
-            );
-
-
-        current.classList.remove('active');
-
-        current.classList.add('exit');
-
-
-        setTimeout(() => {
-
-            current.classList.remove('exit');
-
-            current.style.display = 'none';
-
-
-            next.style.display = 'block';
-
-            void next.offsetWidth;
-
-            next.classList.add('active');
-
-
-            currentStep = step;
-
-
-            // Progress: 5 reflection steps + result
-            const percentage =
-                (step / totalSteps) * 100;
-
-
-            progress.style.width =
-                `${percentage}%`;
-
-
-            const textarea =
-                next.querySelector('textarea');
-
-
-            if (textarea) {
-
-                setTimeout(() => {
-
-                    textarea.focus();
-
-                }, 350);
-
-            }
-
-
-            saveDraft();
-
-
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-
-
-        }, 280);
-
-    }
-
-
-    /* =========================
-       GENERATE RESULT
-    ========================== */
-
-    async function generateResult() {
-
-        const step5Textarea = document.getElementById('q5');
-
-        if (step5Textarea.value.trim().length === 0) {
-
-            document.getElementById('nudge-5').classList.add('show');
-
-            step5Textarea.focus();
-
-            return;
-
-        }
-
-
-        const desiredPerson =
-            document
-                .getElementById('q1')
-                .value
-                .trim();
-
-        let direction =
-            document
-                .getElementById('q4')
-                .value
-                .trim();
-
-
-        let nextStep =
-            document
-                .getElementById('q5')
-                .value
-                .trim();
-
-
-        if (!direction) {
-            direction = "bersikap jujur pada perasaanku sambil menghargai diriku dan orang lain";
-        }
-
-
-        if (!nextStep) {
-            nextStep = "satu langkah kecil yang realistis";
-        }
-
-
-        direction = limitText(direction, 280);
-        nextStep = limitText(nextStep, 280);
-
-
-        document
-            .getElementById('result-direction')
-            .innerText = desiredPerson || "Seseorang yang hadir dengan tulus dan saling memilih.";
-
-
-        document
-            .getElementById('result-step')
-            .innerText = nextStep;
-
-
-        await saveDraft();
-
-        await submitReflection(direction, nextStep);
-
-        goToStep(6);
-
-
-        const savedNote = document.getElementById('saved-note');
-
-        setTimeout(() => {
-            savedNote.classList.add('show');
-        }, 500);
-
-    }
-
-
-    /* =========================
-       LIMIT TEXT
-    ========================== */
-
-    function limitText(text, max) {
-
-        if (text.length <= max) {
-            return text;
-        }
-
-        return (
-            text
-                .slice(0, max)
-                .trim() +
-            "…"
-        );
-
-    }
-
-
-    /* =========================
-       RESET
-    ========================== */
-
-    async function newJournal() {
-
-        document
-            .querySelectorAll('textarea')
-            .forEach(input => {
-                input.value = '';
-            });
-
-
-        document
-            .querySelectorAll('.nudge')
-            .forEach(nudge => {
-                nudge.classList.remove('show');
-            });
-
-
-        document
-            .getElementById('saved-note')
-            .classList.remove('show');
-
-
-        document
-            .querySelectorAll('.step')
-            .forEach(step => {
-                step.classList.remove('active');
-                step.style.display = 'none';
-            });
-
-
-        const first =
-            document.getElementById('step-1');
-
-
-        first.style.display = 'block';
-        first.classList.add('active');
-
-
-        document
-            .getElementById('progress')
-            .style.width = '16.66%';
-
-
-        currentStep = 1;
-
-
-        await clearDraft();
-
-
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-
-    }
-
-
-    /* =========================
-       INIT
-    ========================== */
-
-    loadDraft();
-
+    const lifePath = calculateLifePath(date);
+    const reading = readings[lifePath] || readings[reduceNumber(lifePath)];
+    const name = document.getElementById('displayName').value.trim();
+    const firstName = name ? name + ', ' : '';
+    const personality = document.getElementById('q1').value.trim();
+    const emotion = document.getElementById('q2').value.trim();
+    const person = document.getElementById('q3').value.trim();
+    const attraction = document.getElementById('q4').value.trim();
+    const hope = document.getElementById('q5').value.trim();
+    const selfCare = document.getElementById('q6').value.trim();
+
+    setResult('result-life-path', 'Life Path ' + lifePath);
+    setResult('result-life-title', reading[0]);
+    setResult('result-numerology', firstName + reading[1]);
+    setResult('result-personality', 'Dari caramu mengambil keputusan, tampak bahwa kamu menggambarkan dirimu sebagai seseorang yang: ' + personality + ' Ini bisa menjadi petunjuk untuk memahami cara berpikirmu, bukan label yang membatasi dirimu.');
+    setResult('result-emotion', 'Saat menghadapi kekecewaan, kamu bercerita bahwa: ' + emotion + ' Mengenali respons ini bisa membantumu memahami apa yang kamu butuhkan ketika keadaan terasa berat.');
+    setResult('result-connection', person + ' Hal yang membuat koneksi itu terasa berarti bagimu adalah: ' + attraction + ' Kita tidak bisa mengetahui isi hati orang lain dari angka atau perasaan saja, tetapi kamu bisa mengenali apa yang hubungan itu bangkitkan dalam dirimu.');
+    setResult('result-heart', 'Dalam hubungan, kamu berharap: ' + hope + ' Dan kamu ingin tetap menjaga: ' + selfCare + ' Semoga harapan itu berjalan beriringan dengan rasa aman, saling menghargai, dan pilihan dari kedua pihak.');
+    setResult('result-quote', '“' + (name ? name + ', ' : '') + 'kamu boleh membuka hati tanpa kehilangan tempat untuk pulang kepada dirimu sendiri.”');
+
+    saveDraft();
+    await submitReflection(lifePath, reading[0]);
+    goToStep(7);
+    setTimeout(() => document.getElementById('saved-note').classList.add('show'), 500);
+  }
+
+  async function newJournal() {
+    document.querySelectorAll('textarea, input').forEach(field => field.value = '');
+    document.querySelectorAll('.nudge').forEach(nudge => nudge.classList.remove('show'));
+    document.getElementById('saved-note').classList.remove('show');
+    document.querySelectorAll('.step').forEach(step => { step.classList.remove('active'); step.style.display = 'none'; });
+    const first = document.getElementById('step-1');
+    first.style.display = 'block';
+    first.classList.add('active');
+    document.getElementById('progress').style.width = (100 / totalSteps) + '%';
+    currentStep = 1;
+    clearDraft();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  loadDraft();
 </script>
-
 </body>
 </html>
