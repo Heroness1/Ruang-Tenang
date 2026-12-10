@@ -1,1024 +1,370 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Ruang Tenang — Numerologi & Refleksi Diri</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Libre+Baskerville:wght@400;700&display=swap"
-        rel="stylesheet"
-    >
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['DM Sans', 'sans-serif'],
-                        serif: ['Libre Baskerville', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-
-            background:
-                radial-gradient(
-                    circle at 15% 10%,
-                    rgba(210, 223, 214, .55),
-                    transparent 32%
-                ),
-                radial-gradient(
-                    circle at 90% 85%,
-                    rgba(225, 219, 204, .45),
-                    transparent 30%
-                ),
-                #f7f7f3;
-
-            color: #29342F;
-        }
-
-        /* =========================
-           AMBIENT
-        ========================== */
-
-        .ambient {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: -1;
-            overflow: hidden;
-        }
-
-        .ambient::before {
-            content: "";
-            position: absolute;
-
-            width: 400px;
-            height: 400px;
-
-            border-radius: 50%;
-
-            background: rgba(190, 210, 198, .18);
-
-            filter: blur(70px);
-
-            top: -180px;
-            left: -120px;
-        }
-
-        .ambient::after {
-            content: "";
-            position: absolute;
-
-            width: 350px;
-            height: 350px;
-
-            border-radius: 50%;
-
-            background: rgba(218, 209, 190, .16);
-
-            filter: blur(70px);
-
-            right: -120px;
-            bottom: -150px;
-        }
-
-
-        /* =========================
-           LAYOUT
-        ========================== */
-
-        .shell {
-            width: min(100%, 720px);
-
-            margin: auto;
-
-            padding:
-                32px
-                20px
-                70px;
-        }
-
-        @media (min-width: 640px) {
-
-            .shell {
-                padding:
-                    56px
-                    24px
-                    90px;
-            }
-
-        }
-
-
-        /* =========================
-           BRAND
-        ========================== */
-
-        .brand {
-            text-align: center;
-
-            margin-bottom: 34px;
-        }
-
-        .brand-icon {
-
-            width: 42px;
-            height: 42px;
-
-            margin: 0 auto 16px;
-
-            border-radius: 50%;
-
-            background: #e5ebe6;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            color: #72847A;
-        }
-
-        .eyebrow {
-
-            font-family: 'DM Sans', sans-serif;
-
-            font-size: 11px;
-
-            font-weight: 600;
-
-            letter-spacing: .17em;
-
-            text-transform: uppercase;
-
-            color: #8A948F;
-        }
-
-
-        /* =========================
-           CARD
-        ========================== */
-
-        .card {
-
-            background:
-                rgba(250, 250, 247, .94);
-
-            border:
-                1px solid
-                rgba(218, 225, 220, .9);
-
-            border-radius: 28px;
-
-            overflow: hidden;
-
-            box-shadow:
-                0 25px 70px rgba(47, 59, 53, .06),
-                0 4px 14px rgba(47, 59, 53, .025);
-        }
-
-
-        /* =========================
-           PROGRESS
-        ========================== */
-
-        .progress-track {
-
-            height: 3px;
-
-            background: #edf0ed;
-        }
-
-        .progress {
-
-            height: 100%;
-
-            width: 14.28%;
-
-            background: #87988E;
-
-            transition:
-                width
-                .7s
-                cubic-bezier(.22,1,.36,1);
-        }
-
-
-        /* =========================
-           CONTENT
-        ========================== */
-
-        .content {
-
-            padding:
-                34px
-                24px
-                40px;
-        }
-
-        @media (min-width: 640px) {
-
-            .content {
-
-                padding:
-                    54px
-                    58px
-                    58px;
-            }
-
-        }
-
-
-        /* =========================
-           STEPS
-        ========================== */
-
-        .step {
-            display: none;
-        }
-
-        .step.active {
-
-            display: block;
-
-            animation:
-                enter
-                .55s
-                cubic-bezier(.22,1,.36,1);
-        }
-
-        .step.exit {
-
-            animation:
-                exit
-                .28s
-                ease
-                forwards;
-        }
-
-        @keyframes enter {
-
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-        }
-
-        @keyframes exit {
-
-            from {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-            to {
-                opacity: 0;
-                transform: translateY(-8px);
-            }
-
-        }
-
-
-        /* =========================
-           TYPOGRAPHY
-        ========================== */
-
-        .title {
-
-            font-family:
-                'Libre Baskerville',
-                serif;
-
-            font-size:
-                clamp(27px, 5vw, 38px);
-
-            line-height: 1.38;
-
-            letter-spacing: -.025em;
-
-            color: #29342F;
-        }
-
-        .description {
-
-            font-family:
-                'DM Sans',
-                sans-serif;
-
-            color: #68746E;
-
-            font-size: 16px;
-
-            line-height: 1.85;
-        }
-
-        .question {
-
-            font-family:
-                'Libre Baskerville',
-                serif;
-
-            color: #35413C;
-
-            font-size:
-                clamp(19px, 3vw, 23px);
-
-            line-height: 1.65;
-        }
-
-
-        /* =========================
-           TEXTAREA
-        ========================== */
-
-        textarea {
-
-            width: 100%;
-
-            min-height: 155px;
-
-            resize: vertical;
-
-            margin-top: 18px;
-
-            padding: 20px;
-
-            background: #f1f4f1;
-
-            border:
-                1px solid
-                transparent;
-
-            border-radius: 18px;
-
-            color: #35413C;
-
-            font-family:
-                'DM Sans',
-                sans-serif;
-
-            font-size: 15px;
-
-            line-height: 1.75;
-
-            transition:
-                .2s ease;
-        }
-
-        textarea::placeholder {
-
-            color: #9BA49F;
-        }
-
-        textarea:hover {
-
-            background: #edf1ed;
-        }
-
-        textarea:focus {
-
-            outline: none;
-
-            background: white;
-
-            border-color: #cbd5cf;
-
-            box-shadow:
-                0 0 0 4px
-                rgba(113,132,123,.08);
-        }
-
-        .nudge {
-
-            margin-top: 10px;
-
-            font-family: 'DM Sans', sans-serif;
-
-            font-size: 13px;
-
-            line-height: 1.6;
-
-            color: #A98B5E;
-
-            display: none;
-        }
-
-        .nudge.show {
-            display: block;
-            animation: enter .35s ease;
-        }
-
-
-        /* =========================
-           BUTTONS
-        ========================== */
-
-        .button-row {
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            gap: 16px;
-
-            margin-top: 28px;
-        }
-
-        .primary {
-
-            border: none;
-
-            padding:
-                13px
-                23px;
-
-            border-radius: 999px;
-
-            background: #35413C;
-
-            color: white;
-
-            font-family:
-                'DM Sans',
-                sans-serif;
-
-            font-size: 14px;
-
-            font-weight: 500;
-
-            cursor: pointer;
-
-            transition:
-                .18s ease;
-        }
-
-        .primary:hover {
-
-            background: #29342F;
-
-            transform: translateY(-1px);
-
-            box-shadow:
-                0 8px 22px
-                rgba(53,65,60,.12);
-        }
-
-        .back {
-
-            border: none;
-
-            background: transparent;
-
-            padding: 10px 0;
-
-            color: #8A948F;
-
-            font-size: 14px;
-
-            cursor: pointer;
-        }
-
-        .back:hover {
-
-            color: #35413C;
-        }
-
-
-        /* =========================
-           FINAL
-        ========================== */
-
-        .final-icon {
-
-            width: 54px;
-            height: 54px;
-
-            margin:
-                0 auto
-                20px;
-
-            border-radius: 50%;
-
-            background: #e5ebe6;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            color: #71847A;
-        }
-
-        .letter {
-
-            background: #f1f4f1;
-
-            border:
-                1px solid
-                #e2e8e3;
-
-            border-radius: 22px;
-
-            padding:
-                28px
-                22px;
-
-            font-family:
-                'Libre Baskerville',
-                serif;
-
-            font-size: 16px;
-
-            line-height: 2;
-
-            color: #4D5954;
-        }
-
-        @media (min-width: 640px) {
-
-            .letter {
-
-                padding:
-                    38px
-                    40px;
-
-                font-size: 17px;
-            }
-
-        }
-
-        .letter p {
-
-            margin-bottom: 20px;
-        }
-
-        .highlight {
-
-            color: #35413C;
-
-            border-bottom:
-                1px solid
-                #c5cec8;
-        }
-
-        .result-block {
-            background: rgba(255,255,255,.6);
-            border: 1px solid #e2e8e3;
-            border-radius: 16px;
-            padding: 20px 22px;
-            margin: 18px 0;
-        }
-
-        .result-label {
-            font-family: 'DM Sans', sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            color: #8A948F;
-            margin-bottom: 8px;
-        }
-
-        .result-text {
-            font-family: 'Libre Baskerville', serif;
-            font-size: 17px;
-            line-height: 1.7;
-            color: #35413C;
-        }
-
-        blockquote {
-
-            margin:
-                26px 0;
-
-            padding:
-                18px
-                20px;
-
-            border-left:
-                2px solid
-                #aab8b0;
-
-            background:
-                rgba(255,255,255,.45);
-
-            border-radius:
-                0
-                12px
-                12px
-                0;
-
-            color: #59655F;
-
-            font-style: italic;
-        }
-
-
-        /* =========================
-           FOOTER
-        ========================== */
-
-        .footer {
-
-            margin-top: 24px;
-
-            text-align: center;
-
-            color: #9AA39E;
-
-            font-size: 12px;
-
-            line-height: 1.7;
-        }
-
-        .new {
-
-            margin-top: 8px;
-
-            border: none;
-
-            border-bottom:
-                1px solid
-                #cbd4ce;
-
-            background: transparent;
-
-            color: #718079;
-
-            cursor: pointer;
-        }
-
-        .new:hover {
-
-            color: #35413C;
-        }
-
-        .saved-note {
-
-            font-family: 'DM Sans', sans-serif;
-
-            font-size: 12px;
-
-            color: #9AA39E;
-
-            text-align: center;
-
-            margin-top: 14px;
-
-            opacity: 0;
-
-            transition: opacity .4s ease;
-        }
-
-        .saved-note.show {
-            opacity: 1;
-        }
-
-
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before,
-            *::after {
-
-                animation-duration: .01ms !important;
-
-                transition-duration: .01ms !important;
-            }
-
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ruang Tenang — Numerologi & Refleksi Diri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,900;1,6..96,400;1,6..96,900&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--g:#d9bb78;--g2:#fff1c4;--iv:#f3eee4;--mu:#a9a399;--bg:#06050c;--d:'Bodoni Moda','Didot','Playfair Display',serif;--s:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;color:var(--iv);font:400 15px/1.8 var(--s);overflow-x:hidden;background:radial-gradient(ellipse at 50% -10%,#1d1338,transparent 60%),radial-gradient(ellipse at 50% 110%,#2b1326,transparent 55%),var(--bg)}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.glow{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(440px circle at var(--mx,50%) var(--my,25%),rgba(217,187,120,.11),transparent 70%)}
+.bar{position:fixed;top:0;left:0;height:2px;width:14%;z-index:9;background:linear-gradient(90deg,transparent,var(--g),var(--g2));box-shadow:0 0 14px var(--g);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+
+/* 3D armillary sphere */
+.stage{position:fixed;inset:0;z-index:0;display:grid;place-items:center;perspective:1100px;pointer-events:none}
+.tilt{transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.orb{--s:min(96vw,640px);width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;opacity:.55;animation:spin 70s linear infinite}
+.r{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(217,187,120,.5);box-shadow:0 0 36px rgba(217,187,120,.14),inset 0 0 36px rgba(217,187,120,.07)}
+.r:nth-child(2){transform:rotateY(60deg)}.r:nth-child(3){transform:rotateY(120deg)}.r:nth-child(4){transform:rotateX(90deg) scale(.72);border-style:dashed}
+.zr{position:absolute;inset:6%;border-radius:50%;border:1px solid rgba(217,187,120,.45);transform:rotateX(72deg);transform-style:preserve-3d;animation:zs 55s linear infinite reverse}
+.zr::after{content:"";position:absolute;inset:12%;border-radius:50%;border:1px dashed rgba(217,187,120,.3)}
+.zr i{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;text-align:center;font:normal 24px/30px serif;color:var(--g2);text-shadow:0 0 16px var(--g);transform:rotate(calc(var(--n)*30deg)) translateY(calc(var(--s)*-.44)) rotate(calc(var(--n)*-30deg))}
+.core{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d8,var(--g) 42%,#6b4a1e 85%);box-shadow:0 0 90px 24px rgba(217,187,120,.35);animation:pulse 5s ease-in-out infinite}
+@keyframes spin{from{transform:rotateX(-16deg) rotateY(0)}to{transform:rotateX(-16deg) rotateY(360deg)}}
+@keyframes zs{to{transform:rotateX(72deg) rotateZ(360deg)}}
+@keyframes pulse{50%{transform:scale(1.18);box-shadow:0 0 120px 36px rgba(217,187,120,.45)}}
+
+/* layout + masthead */
+.shell{position:relative;z-index:2;width:min(100%,780px);margin:auto;padding:max(24px,env(safe-area-inset-top)) 18px 80px}
+.meta{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mu);border-top:1px solid var(--g);border-bottom:1px solid rgba(217,187,120,.28)}
+.logo{text-align:center;font:900 clamp(54px,17vw,148px)/.88 var(--d);letter-spacing:-.035em;margin:20px 0 10px;text-shadow:0 0 50px rgba(217,187,120,.18)}
+.logo>*{display:block}
+.logo em{font-style:italic;font-weight:400;color:var(--g2);text-shadow:0 0 36px rgba(217,187,120,.6);margin-top:-.04em}
+.logo span{display:inline-block;animation:drop 1.3s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i)*80ms + .2s)}
+@keyframes drop{from{opacity:0;transform:translateY(-70px) rotateX(80deg) scale(1.4);filter:blur(14px)}}
+.sub{text-align:center;color:var(--mu);font:italic 400 16px/1.6 var(--d);margin-bottom:6px;animation:rise 1.2s 1.2s both}
+
+/* card */
+.card{position:relative;margin-top:24px;border:1px solid rgba(217,187,120,.35);background:linear-gradient(160deg,rgba(20,15,36,.74),rgba(8,6,16,.8));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 6px rgba(6,5,12,.5),0 0 0 7px rgba(217,187,120,.12);transition:transform .35s ease-out;animation:rise 1.2s 1.4s both}
+.card::before,.card::after{content:"";position:absolute;width:24px;height:24px;border:1px solid var(--g)}
+.card::before{top:-8px;left:-8px;border-right:0;border-bottom:0}.card::after{bottom:-8px;right:-8px;border-left:0;border-top:0}
+.con{display:flex;align-items:center;padding:22px 24px 0}
+.con i{width:9px;height:9px;rotate:45deg;border:1px solid var(--g);transition:.7s}
+.con i.on{background:var(--g);box-shadow:0 0 14px var(--g)}
+.con b{flex:1;height:1px;background:rgba(217,187,120,.25)}
+.content{padding:30px 22px 42px}
+@media(min-width:640px){.content{padding:40px 54px 56px}}
+@media(max-width:520px){.meta{letter-spacing:.14em}.meta span:last-child{display:none}}
+
+/* steps */
+.step{display:none}.step.active,.step.exit{display:block}
+.step>*,.letter>*{animation:rise .95s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*95ms)}
+.step.exit>*{animation:out .32s ease forwards;animation-delay:0s}
+@keyframes rise{from{opacity:0;transform:translateY(28px) rotateX(-14deg);filter:blur(8px)}}
+@keyframes out{to{opacity:0;transform:translateY(-16px);filter:blur(7px)}}
+.kick{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--g)}
+.kick b{font:italic 400 38px/1 var(--d);letter-spacing:0;color:var(--g2);margin-right:10px;vertical-align:-7px}
+.title{font:500 clamp(29px,7.4vw,50px)/1.1 var(--d);letter-spacing:-.025em;margin:14px 0 16px}
+.title em{color:var(--g2);font-weight:400}
+.desc{color:var(--mu);max-width:54ch}.desc p+p{margin-top:10px}
+.q{display:block;margin-top:30px;font:italic 400 clamp(17px,3.8vw,21px)/1.6 var(--d);color:var(--iv)}
+input[type=date],input[type=text],textarea{width:100%;margin-top:12px;padding:14px;border:0;border-bottom:1px solid rgba(217,187,120,.4);border-radius:0;background:rgba(255,255,255,.035);color:var(--iv);font:400 16px/1.7 var(--s);color-scheme:dark;transition:.4s}
+textarea{min-height:132px;resize:vertical}
+input:focus,textarea:focus{outline:0;background:rgba(217,187,120,.07);border-bottom-color:var(--g2);box-shadow:0 16px 30px -20px var(--g)}
+::placeholder{color:#6f6a72}
+.lbl{display:block;margin-top:20px;font-size:13px;color:var(--mu)}
+.nudge{display:none;margin-top:8px;font-size:13px;color:#eaa58b}.nudge.show{display:block;animation:rise .4s both}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:26px;font-size:13px;line-height:1.7;color:var(--mu)}.chk input{margin-top:5px;accent-color:var(--g)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:32px}.end{justify-content:flex-end}
+.btn{position:relative;overflow:hidden;cursor:pointer;padding:15px 26px;border:1px solid var(--g);background:transparent;color:var(--g2);font:500 11px var(--s);letter-spacing:.26em;text-transform:uppercase;transition:.45s}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,241,196,.55) 50%,transparent 70%);transform:translateX(-130%);transition:.8s}
+.btn:hover,.btn:focus-visible{background:var(--g);color:#17110a;box-shadow:0 0 40px rgba(217,187,120,.5);outline:0}.btn:hover::before{transform:translateX(130%)}
+.back{cursor:pointer;padding:10px 0;border:0;background:0;color:var(--mu);font:500 11px var(--s);letter-spacing:.22em;text-transform:uppercase;transition:.3s}.back:hover{color:var(--g2);letter-spacing:.3em}
+
+/* result: cover story */
+.cover{text-align:center;padding-bottom:10px;border-bottom:1px solid rgba(217,187,120,.3)}
+.num{font:900 italic clamp(140px,42vw,270px)/.9 var(--d);background:linear-gradient(110deg,#8a6a2c,var(--g) 25%,#fff6d8 48%,var(--g) 70%,#8a6a2c);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5s linear infinite;filter:drop-shadow(0 0 40px rgba(217,187,120,.35))}
+@keyframes sheen{to{background-position:-250% 0}}
+.ttl{font:italic 400 clamp(22px,5vw,32px) var(--d);color:var(--g2);margin-top:4px}
+.letter{margin-top:8px}
+.blk{display:grid;gap:8px;padding:24px 0;border-bottom:1px solid rgba(217,187,120,.16)}
+.lab{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--g)}
+.txt{font:400 16.5px/1.9 var(--d);color:#e0d9ca}
+.blk:first-of-type .txt::first-letter{float:left;font:900 64px/.8 var(--d);padding:6px 10px 0 0;color:var(--g)}
+blockquote{position:relative;margin:28px 0 8px;padding:38px 6px 4px;text-align:center;font:italic 400 clamp(21px,4.8vw,29px)/1.5 var(--d);color:var(--g2)}
+blockquote::before{content:"“";position:absolute;top:-6px;left:50%;transform:translateX(-50%);font:900 84px/1 var(--d);color:rgba(217,187,120,.35)}
+.note{font-size:12.5px;color:var(--mu);margin-top:20px;text-align:center}
+.saved{margin-top:16px;font-size:12px;color:var(--mu);text-align:center;opacity:0;transition:opacity .6s}.saved.show{opacity:1}
+.foot{margin-top:26px;text-align:center;font-size:12px;color:var(--mu)}
+.new{margin-top:10px;border:0;border-bottom:1px solid var(--g);background:0;color:var(--g2);cursor:pointer;font:italic 400 15px var(--d);padding:2px 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
-<div class="ambient"></div>
+<canvas id="sky"></canvas>
+<div class="stage"><div class="tilt" id="tilt"><div class="orb"><div class="r"></div><div class="r"></div><div class="r"></div><div class="r"></div><div class="zr" id="zr"></div><div class="core"></div></div></div></div>
+<div class="glow"></div>
+<div class="bar" id="progress"></div>
+
 <main class="shell">
-  <header class="brand">
-    <div class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3C9 7 7 10.5 7 14a5 5 0 0 0 10 0c0-3.5-2-7-5-11Z"/><path d="M12 21v-5"/></svg></div>
-    <div class="eyebrow mb-2">Ruang Tenang</div>
-    <p class="text-sm text-[#89938E]">Numerologi, kepribadian, dan ruang kecil untuk memahami koneksi.</p>
+  <header>
+    <div class="meta"><span>No. 06 · Edisi Zodiak</span><span id="date"></span><span>Numerologi</span></div>
+    <h1 class="logo" aria-label="Ruang Tenang"><span class="l" aria-hidden="true">Ruang</span><em class="l" aria-hidden="true">Tenang</em></h1>
+    <p class="sub">Numerologi, kepribadian, dan ruang kecil untuk memahami koneksi.</p>
   </header>
 
-  <section class="card">
-    <div class="progress-track"><div id="progress" class="progress" style="width:14.28%"></div></div>
+  <section class="card" id="card">
+    <div class="con" id="con"></div>
     <div class="content">
+
       <div id="step-1" class="step active">
-        <div class="mb-10">
-          <div class="eyebrow mb-4">01 / 06 · Peta angka dirimu</div>
-          <h1 class="title mb-5">Setiap perjalanan punya<br>angka permulaannya.</h1>
-          <div class="description">
-            <p>Mulailah dari tanggal lahirmu. Dalam numerologi, angka tanggal lahir sering digunakan sebagai simbol untuk membaca tema perjalanan dan kecenderungan diri.</p>
-            <p class="mt-3">Anggap ini sebagai pengalaman refleksi yang ringan. Tidak ada jawaban benar atau salah.</p>
-          </div>
+        <div class="kick"><b>01</b>/ 06 — Peta angka dirimu</div>
+        <h2 class="title">Setiap perjalanan punya<br><em>angka permulaannya.</em></h2>
+        <div class="desc"><p>Mulailah dari tanggal lahirmu. Dalam numerologi, angka tanggal lahir sering digunakan sebagai simbol untuk membaca tema perjalanan dan kecenderungan diri.</p><p>Anggap ini sebagai pengalaman refleksi yang ringan. Tidak ada jawaban benar atau salah.</p></div>
+        <div>
+          <label for="birthDate" class="q">Kapan kamu dilahirkan?</label>
+          <input id="birthDate" type="date">
+          <label for="displayName" class="lbl">Nama panggilan (opsional)</label>
+          <input id="displayName" type="text" maxlength="60" placeholder="Ingin dipanggil apa?">
+          <p id="nudge-1" class="nudge">Masukkan tanggal lahirmu untuk melihat angka Life Path.</p>
         </div>
-        <label for="birthDate" class="question block">Kapan kamu dilahirkan?</label>
-        <input id="birthDate" type="date" class="mt-4 w-full rounded-2xl p-4 bg-[#f1f4f1] text-[#35413C] border border-transparent focus:outline-none focus:border-[#cbd5cf]">
-        <label for="displayName" class="block mt-5 text-sm text-[#68746E]">Nama panggilan (opsional)</label>
-        <input id="displayName" type="text" maxlength="60" placeholder="Ingin dipanggil apa?" class="mt-2 w-full rounded-2xl p-4 bg-[#f1f4f1] text-[#35413C] border border-transparent focus:outline-none focus:border-[#cbd5cf]">
-        <p id="nudge-1" class="nudge">Masukkan tanggal lahirmu untuk melihat angka Life Path.</p>
-        <div class="button-row justify-end"><button onclick="attemptNext(1,2)" class="primary">Mulai membaca →</button></div>
+        <div class="row end"><button onclick="attemptNext(1,2)" class="btn">Mulai membaca</button></div>
       </div>
 
       <div id="step-2" class="step">
-        <div class="mb-10">
-          <div class="eyebrow mb-4">02 / 06 · Cara kamu melihat dunia</div>
-          <h1 class="title mb-5">Bagaimana kamu<br>biasanya mengambil keputusan?</h1>
-          <div class="description"><p>Setiap orang punya cara sendiri dalam memahami keadaan. Ada yang mengandalkan logika, intuisi, atau memberi ruang bagi perasaan.</p></div>
+        <div class="kick"><b>02</b>/ 06 — Cara kamu melihat dunia</div>
+        <h2 class="title">Bagaimana kamu<br><em>biasanya mengambil keputusan?</em></h2>
+        <div class="desc"><p>Setiap orang punya cara sendiri dalam memahami keadaan. Ada yang mengandalkan logika, intuisi, atau memberi ruang bagi perasaan.</p></div>
+        <div>
+          <label for="q1" class="q">Saat menghadapi pilihan penting, apa yang paling sering menjadi panduanmu?</label>
+          <textarea id="q1" rows="4" placeholder="Ceritakan apakah kamu lebih banyak mempertimbangkan fakta, mengikuti intuisi, mendengarkan perasaan, atau menggabungkan semuanya."></textarea>
+          <p id="nudge-2" class="nudge">Ceritakan sedikit tentang caramu mengambil keputusan.</p>
         </div>
-        <label for="q1" class="question block">Saat menghadapi pilihan penting, apa yang paling sering menjadi panduanmu?</label>
-        <textarea id="q1" rows="4" placeholder="Ceritakan apakah kamu lebih banyak mempertimbangkan fakta, mengikuti intuisi, mendengarkan perasaan, atau menggabungkan semuanya."></textarea>
-        <p id="nudge-2" class="nudge">Ceritakan sedikit tentang caramu mengambil keputusan.</p>
-        <div class="button-row"><button onclick="goToStep(1)" class="back">← Kembali</button><button onclick="attemptNext(2,3)" class="primary">Lanjut →</button></div>
+        <div class="row"><button onclick="goToStep(1)" class="back">← Kembali</button><button onclick="attemptNext(2,3)" class="btn">Lanjut</button></div>
       </div>
 
       <div id="step-3" class="step">
-        <div class="mb-10">
-          <div class="eyebrow mb-4">03 / 06 · Sisi emosionalmu</div>
-          <h1 class="title mb-5">Apa yang biasanya terjadi<br>saat hatimu terluka?</h1>
-          <div class="description"><p>Cara kita merespons kecewa sering memperlihatkan kebutuhan emosional yang belum sempat kita ungkapkan.</p></div>
+        <div class="kick"><b>03</b>/ 06 — Sisi emosionalmu</div>
+        <h2 class="title">Apa yang biasanya terjadi<br><em>saat hatimu terluka?</em></h2>
+        <div class="desc"><p>Cara kita merespons kecewa sering memperlihatkan kebutuhan emosional yang belum sempat kita ungkapkan.</p></div>
+        <div>
+          <label for="q2" class="q">Ketika kecewa atau merasa tidak dimengerti, kamu cenderung bagaimana?</label>
+          <textarea id="q2" rows="4" placeholder="Misalnya memilih diam, menjauh sebentar, membicarakannya, atau mencoba memahami semuanya sendiri."></textarea>
+          <p id="nudge-3" class="nudge">Tidak perlu jawaban yang sempurna. Ceritakan respons yang paling dekat dengan dirimu.</p>
         </div>
-        <label for="q2" class="question block">Ketika kecewa atau merasa tidak dimengerti, kamu cenderung bagaimana?</label>
-        <textarea id="q2" rows="4" placeholder="Misalnya memilih diam, menjauh sebentar, membicarakannya, atau mencoba memahami semuanya sendiri."></textarea>
-        <p id="nudge-3" class="nudge">Tidak perlu jawaban yang sempurna. Ceritakan respons yang paling dekat dengan dirimu.</p>
-        <div class="button-row"><button onclick="goToStep(2)" class="back">← Kembali</button><button onclick="attemptNext(3,4)" class="primary">Lanjut →</button></div>
+        <div class="row"><button onclick="goToStep(2)" class="back">← Kembali</button><button onclick="attemptNext(3,4)" class="btn">Lanjut</button></div>
       </div>
 
       <div id="step-4" class="step">
-        <div class="mb-10">
-          <div class="eyebrow mb-4">04 / 06 · Sebuah kehadiran</div>
-          <h1 class="title mb-5">Adakah sosok yang<br>belakangan ini terlintas?</h1>
-          <div class="description"><p>Terkadang ada seseorang yang hadir dalam pikiran lebih sering dari yang kita sadari. Bisa seseorang yang dekat, seseorang dari masa lalu, atau sosok yang belum pernah ditemui.</p><p class="mt-3">Kamu tidak perlu menyebut nama. Cukup ceritakan sejauh yang terasa nyaman.</p></div>
+        <div class="kick"><b>04</b>/ 06 — Sebuah kehadiran</div>
+        <h2 class="title">Adakah sosok yang<br><em>belakangan ini terlintas?</em></h2>
+        <div class="desc"><p>Terkadang ada seseorang yang hadir dalam pikiran lebih sering dari yang kita sadari. Bisa seseorang yang dekat, seseorang dari masa lalu, atau sosok yang belum pernah ditemui.</p><p>Kamu tidak perlu menyebut nama. Cukup ceritakan sejauh yang terasa nyaman.</p></div>
+        <div>
+          <label for="q3" class="q">Apakah ada seseorang yang akhir-akhir ini cukup sering kamu pikirkan?</label>
+          <textarea id="q3" rows="4" placeholder="Boleh ceritakan sedikit tentang sosok itu. Jika tidak ada orang tertentu, kamu juga bisa menggambarkan sosok yang ingin kamu kenal."></textarea>
+          <p id="nudge-4" class="nudge">Kamu boleh menjawab singkat, termasuk jika belum ada sosok tertentu.</p>
         </div>
-        <label for="q3" class="question block">Apakah ada seseorang yang akhir-akhir ini cukup sering kamu pikirkan?</label>
-        <textarea id="q3" rows="4" placeholder="Boleh ceritakan sedikit tentang sosok itu. Jika tidak ada orang tertentu, kamu juga bisa menggambarkan sosok yang ingin kamu kenal."></textarea>
-        <p id="nudge-4" class="nudge">Kamu boleh menjawab singkat, termasuk jika belum ada sosok tertentu.</p>
-        <div class="button-row"><button onclick="goToStep(3)" class="back">← Kembali</button><button onclick="attemptNext(4,5)" class="primary">Lanjut →</button></div>
+        <div class="row"><button onclick="goToStep(3)" class="back">← Kembali</button><button onclick="attemptNext(4,5)" class="btn">Lanjut</button></div>
       </div>
 
       <div id="step-5" class="step">
-        <div class="mb-10">
-          <div class="eyebrow mb-4">05 / 06 · Makna sebuah koneksi</div>
-          <h1 class="title mb-5">Apa yang membuat<br>sebuah koneksi terasa berarti?</h1>
-          <div class="description"><p>Ketertarikan bisa tumbuh dari karakter, percakapan, perhatian kecil, atau perasaan nyaman saat menjadi diri sendiri.</p></div>
+        <div class="kick"><b>05</b>/ 06 — Makna sebuah koneksi</div>
+        <h2 class="title">Apa yang membuat<br><em>sebuah koneksi terasa berarti?</em></h2>
+        <div class="desc"><p>Ketertarikan bisa tumbuh dari karakter, percakapan, perhatian kecil, atau perasaan nyaman saat menjadi diri sendiri.</p></div>
+        <div>
+          <label for="q4" class="q">Apa yang membuatmu tertarik atau merasa terhubung dengan seseorang itu?</label>
+          <textarea id="q4" rows="4" placeholder="Sifat, sikap, kenangan, percakapan, atau hal sederhana yang membekas."></textarea>
+          <p id="nudge-5" class="nudge">Tuliskan hal yang paling membekas bagimu.</p>
         </div>
-        <label for="q4" class="question block">Apa yang membuatmu tertarik atau merasa terhubung dengan seseorang itu?</label>
-        <textarea id="q4" rows="4" placeholder="Sifat, sikap, kenangan, percakapan, atau hal sederhana yang membekas."></textarea>
-        <p id="nudge-5" class="nudge">Tuliskan hal yang paling membekas bagimu.</p>
-        <div class="button-row"><button onclick="goToStep(4)" class="back">← Kembali</button><button onclick="attemptNext(5,6)" class="primary">Lanjut →</button></div>
+        <div class="row"><button onclick="goToStep(4)" class="back">← Kembali</button><button onclick="attemptNext(5,6)" class="btn">Lanjut</button></div>
       </div>
 
       <div id="step-6" class="step">
-        <div class="mb-10">
-          <div class="eyebrow mb-4">06 / 06 · Harapan hati</div>
-          <h1 class="title mb-5">Jika koneksi itu bertumbuh,<br>seperti apa rasanya?</h1>
-          <div class="description"><p>Bagian ini bukan tentang menebak perasaan orang lain. Ini tentang memahami hubungan seperti apa yang ingin kamu bangun dan bagaimana kamu ingin merasa di dalamnya.</p></div>
+        <div class="kick"><b>06</b>/ 06 — Harapan hati</div>
+        <h2 class="title">Jika koneksi itu bertumbuh,<br><em>seperti apa rasanya?</em></h2>
+        <div class="desc"><p>Bagian ini bukan tentang menebak perasaan orang lain. Ini tentang memahami hubungan seperti apa yang ingin kamu bangun dan bagaimana kamu ingin merasa di dalamnya.</p></div>
+        <div>
+          <label for="q5" class="q">Apa yang paling kamu harapkan dari hubungan yang berarti bagimu?</label>
+          <textarea id="q5" rows="4" placeholder="Misalnya rasa aman, kejujuran, konsistensi, komunikasi, kesetiaan, atau tumbuh bersama."></textarea>
+          <p id="nudge-6" class="nudge">Ceritakan satu atau dua hal yang paling penting bagimu.</p>
+          <label for="q6" class="q">Apa satu hal yang ingin kamu jaga dalam dirimu, apa pun arah hubungan itu nanti?</label>
+          <textarea id="q6" rows="3" placeholder="Batasan, ketenangan, harga diri, keberanian untuk jujur, atau hal lain."></textarea>
+          <p id="nudge-7" class="nudge">Satu kalimat sederhana juga cukup.</p>
+          <label class="chk"><input id="consent" type="checkbox"><span>Saya memahami bahwa nama panggilan, tanggal lahir, angka Life Path, dan seluruh jawaban refleksi saya akan dikirim kepada pengelola Ruang Tenang melalui Telegram untuk dibaca.</span></label>
+          <p id="nudge-consent" class="nudge">Centang persetujuan jika kamu ingin mengirim refleksi.</p>
         </div>
-        <label for="q5" class="question block">Apa yang paling kamu harapkan dari hubungan yang berarti bagimu?</label>
-        <textarea id="q5" rows="4" placeholder="Misalnya rasa aman, kejujuran, konsistensi, komunikasi, kesetiaan, atau tumbuh bersama."></textarea>
-        <p id="nudge-6" class="nudge">Ceritakan satu atau dua hal yang paling penting bagimu.</p>
-        <label for="q6" class="question block mt-6">Apa satu hal yang ingin kamu jaga dalam dirimu, apa pun arah hubungan itu nanti?</label>
-        <textarea id="q6" rows="3" placeholder="Batasan, ketenangan, harga diri, keberanian untuk jujur, atau hal lain."></textarea>
-        <p id="nudge-7" class="nudge">Satu kalimat sederhana juga cukup.</p>
-        <label class="flex items-start gap-3 mt-6 text-sm leading-6 text-[#68746E]"><input id="consent" type="checkbox" class="mt-1"><span>Saya memahami bahwa nama panggilan, tanggal lahir, angka Life Path, dan seluruh jawaban refleksi saya akan dikirim kepada pengelola Ruang Tenang melalui Telegram untuk dibaca.</span></label><p id="nudge-consent" class="nudge">Centang persetujuan jika kamu ingin mengirim refleksi.</p><div class="button-row"><button onclick="goToStep(5)" class="back">← Kembali</button><button onclick="generateResult()" class="primary">Lihat pembacaanku ♡</button></div>
+        <div class="row"><button onclick="goToStep(5)" class="back">← Kembali</button><button onclick="generateResult()" class="btn">Lihat pembacaanku ♡</button></div>
       </div>
 
       <div id="step-7" class="step">
-        <div class="text-center mb-10">
-          <div class="final-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3C9 7 7 10.5 7 14a5 5 0 0 0 10 0c0-3.5-2-7-5-11Z"/><path d="M12 21v-5"/></svg></div>
-          <div class="eyebrow mb-3">Ruang Tenang · Personal Reading</div>
-          <h1 class="title text-2xl sm:text-3xl">Sebuah ruang untuk<br>mengenal dirimu lebih dekat.</h1>
+        <div class="cover">
+          <div class="kick">Cover story · Angka perjalananmu</div>
+          <div id="result-life-path" class="num">0</div>
+          <div id="result-life-title" class="ttl"></div>
         </div>
         <article class="letter">
-          <div class="text-center mb-6">
-            <div class="result-label">Angka perjalananmu</div>
-            <div id="result-life-path" class="title text-3xl mt-2">Life Path —</div>
-            <div id="result-life-title" class="text-sm text-[#89938E] mt-2"></div>
-          </div>
-          <div class="result-block"><div class="result-label">Gambaran numerologi</div><div class="result-text" id="result-numerology"></div></div>
-          <div class="result-block"><div class="result-label">Pola kepribadian</div><div class="result-text" id="result-personality"></div></div>
-          <div class="result-block"><div class="result-label">Pola emosional</div><div class="result-text" id="result-emotion"></div></div>
-          <div class="result-block"><div class="result-label">Tentang koneksi yang terlintas</div><div class="result-text" id="result-connection"></div></div>
-          <div class="result-block"><div class="result-label">Hal yang mungkin sedang dicari hatimu</div><div class="result-text" id="result-heart"></div></div>
+          <div class="blk"><div class="lab">Gambaran numerologi</div><div class="txt" id="result-numerology"></div></div>
+          <div class="blk"><div class="lab">Pola kepribadian</div><div class="txt" id="result-personality"></div></div>
+          <div class="blk"><div class="lab">Pola emosional</div><div class="txt" id="result-emotion"></div></div>
+          <div class="blk"><div class="lab">Tentang koneksi yang terlintas</div><div class="txt" id="result-connection"></div></div>
+          <div class="blk"><div class="lab">Hal yang mungkin sedang dicari hatimu</div><div class="txt" id="result-heart"></div></div>
           <blockquote id="result-quote">“Mengenal diri sendiri juga bagian dari perjalanan mencintai.”</blockquote>
-          <p class="text-sm mt-6">Bacaan ini adalah refleksi simbolis dari numerologi dan jawabanmu, bukan kepastian tentang masa depan atau isi hati orang lain.</p>
+          <p class="note">Bacaan ini adalah refleksi simbolis dari numerologi dan jawabanmu, bukan kepastian tentang masa depan atau isi hati orang lain.</p>
         </article>
-        <p id="saved-note" class="saved-note">Refleksimu sudah dikirim untuk disimpan. Terima kasih sudah meluangkan waktu untuk dirimu sendiri.</p>
-        <div class="footer">Tidak semua hal harus ditemukan hari ini.<br><button onclick="newJournal()" class="new">Mulai refleksi baru</button></div>
+        <p id="saved-note" class="saved"></p>
+        <div class="foot">Tidak semua hal harus ditemukan hari ini.<br><button onclick="newJournal()" class="new">Mulai refleksi baru</button></div>
       </div>
+
     </div>
   </section>
-  <div class="footer">Ruang Tenang · mengenali diri, memahami perasaan, dan merawat harapan.</div>
 </main>
 
 <script>
-  let currentStep = 1;
-  const totalSteps = 7;
-  const STORAGE_KEY = 'ruang-tenang:latest';
-  const textIds = ['q1','q2','q3','q4','q5','q6'];
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let currentStep=1,px=0,py=0;
+const totalSteps=7,STORAGE_KEY='ruang-tenang:latest',textIds=['q1','q2','q3','q4','q5','q6'];
 
-  function getFormData() {
-    const data = { birthDate: document.getElementById('birthDate').value, displayName: document.getElementById('displayName').value.trim() };
-    textIds.forEach(id => data[id] = document.getElementById(id).value.trim());
-    return data;
+/* ---------- intro: masthead, zodiac ring, progress stars ---------- */
+$('date').textContent=new Date().toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+document.querySelectorAll('.logo .l').forEach((el,k)=>{const t=el.textContent;el.textContent='';[...t].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.setProperty('--i',i+k*5);el.appendChild(s)})});
+'♈♉♊♋♌♍♎♏♐♑♒♓'.split('').forEach((g,n)=>{const i=document.createElement('i');i.textContent=g+'\uFE0E';i.style.setProperty('--n',n);$('zr').appendChild(i)});
+for(let k=0;k<6;k++){if(k)$('con').appendChild(document.createElement('b'));$('con').appendChild(document.createElement('i'))}
+document.querySelectorAll('.step,.letter').forEach(s=>[...s.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+
+/* ---------- pointer: 3D tilt + glow + star parallax ---------- */
+addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||RM)return;
+  px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;
+  $('tilt').style.transform=`rotateY(${px*30}deg) rotateX(${-py*24}deg)`;
+  $('card').style.transform=`perspective(1300px) rotateY(${px*2.2}deg) rotateX(${-py*2.2}deg)`;
+  document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px');
+});
+
+/* ---------- starfield, shooting stars, result burst ---------- */
+const cv=$('sky'),cx=cv.getContext('2d');let W,H,S=[],B=[],M=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;S=Array.from({length:Math.min(240,W*H/6000|0)},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()+.25,p:Math.random()*6.28}))}
+addEventListener('resize',rs);rs();
+function burst(){for(let i=0;i<110;i++){const a=Math.random()*6.28,v=1.5+Math.random()*8;B.push({x:W/2,y:H*.38,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,r:Math.random()*2+.8})}}
+function draw(t){
+  cx.clearRect(0,0,W,H);
+  S.forEach(s=>{cx.fillStyle=`rgba(255,241,200,${.3+.7*Math.abs(Math.sin(t/1400*s.z+s.p))})`;cx.fillRect(s.x+px*s.z*26,s.y+py*s.z*26,s.z*1.7,s.z*1.7)});
+  if(!RM&&Math.random()<.006)M.push({x:Math.random()*W,y:Math.random()*H*.4,vx:7+Math.random()*5,vy:3+Math.random()*3,l:1});
+  M=M.filter(m=>m.l>0);M.forEach(m=>{m.x+=m.vx;m.y+=m.vy;m.l-=.02;cx.strokeStyle=`rgba(255,241,200,${m.l})`;cx.lineWidth=1.4;cx.beginPath();cx.moveTo(m.x,m.y);cx.lineTo(m.x-m.vx*7,m.y-m.vy*7);cx.stroke()});
+  B=B.filter(b=>b.l>0);B.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vx*=.965;b.vy*=.965;b.l-=.012;cx.fillStyle=`rgba(217,187,120,${b.l})`;cx.shadowColor='#d9bb78';cx.shadowBlur=10;cx.beginPath();cx.arc(b.x,b.y,b.r,0,6.28);cx.fill();cx.shadowBlur=0});
+  if(!RM)requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+/* ---------- draft storage ---------- */
+function getFormData(){const d={birthDate:$('birthDate').value,displayName:$('displayName').value.trim()};textIds.forEach(id=>d[id]=$(id).value.trim());return d}
+function saveDraft(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(getFormData()))}catch(e){console.error('Gagal menyimpan draf:',e)}}
+function loadDraft(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return;const d=JSON.parse(raw);['birthDate','displayName'].concat(textIds).forEach(id=>{if(d[id]!==undefined)$(id).value=d[id]})}catch(e){}}
+function clearDraft(){try{localStorage.removeItem(STORAGE_KEY)}catch(e){}}
+
+/* ---------- navigation ---------- */
+function attemptNext(from,to){
+  const nudge=$('nudge-'+from);
+  if(from===1){
+    const date=$('birthDate');
+    if(!date.value){nudge.classList.add('show');date.focus();return}
+    if(new Date(date.value+'T00:00:00')>new Date()){nudge.textContent='Tanggal lahir tidak boleh berada di masa depan.';nudge.classList.add('show');date.focus();return}
+  }else{
+    const f=$('q'+(from-1));
+    if(!f.value.trim()){nudge.classList.add('show');f.focus();return}
   }
+  nudge.classList.remove('show');saveDraft();goToStep(to);
+}
+function goToStep(step){
+  if(step===currentStep)return;
+  const a=$('step-'+currentStep),b=$('step-'+step);
+  a.classList.add('exit');
+  setTimeout(()=>{
+    a.classList.remove('active','exit');b.classList.add('active');currentStep=step;
+    $('progress').style.width=(step/totalSteps*100)+'%';
+    document.querySelectorAll('.con i').forEach((d,k)=>d.classList.toggle('on',k<step));
+    const f=b.querySelector('input,textarea');if(f&&step<7)setTimeout(()=>f.focus({preventScroll:true}),500);
+    saveDraft();scrollTo({top:0,behavior:'smooth'});
+  },RM?0:330);
+}
+document.querySelectorAll('.con i')[0].classList.add('on');
 
-  function saveDraft() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(getFormData())); }
-    catch (err) { console.error('Gagal menyimpan draf:', err); }
-  }
+/* ---------- numerology ---------- */
+function reduceNumber(n){while(n>9&&n!==11&&n!==22&&n!==33)n=String(n).split('').reduce((s,d)=>s+Number(d),0);return n}
+function calculateLifePath(s){return reduceNumber(s.replace(/-/g,'').split('').reduce((t,d)=>t+Number(d),0))}
+const readings={
+1:['The Initiator','Angka 1 sering diasosiasikan dengan kemandirian, keberanian memulai, dan dorongan untuk menentukan arah sendiri. Tantangannya adalah memberi ruang bagi bantuan dan kedekatan.'],
+2:['The Harmonizer','Angka 2 melambangkan kepekaan, kerja sama, dan kebutuhan akan hubungan yang seimbang. Tantangannya adalah tetap menyuarakan kebutuhan diri, bukan hanya menjaga perasaan orang lain.'],
+3:['The Communicator','Angka 3 dikaitkan dengan ekspresi, kreativitas, dan kehangatan. Tantangannya adalah memberi tempat bagi perasaan yang lebih dalam, bukan hanya yang mudah diungkapkan.'],
+4:['The Builder','Angka 4 melambangkan kestabilan, ketekunan, dan kebutuhan akan fondasi yang jelas. Tantangannya adalah tetap lentur ketika hidup tidak berjalan sesuai rencana.'],
+5:['The Explorer','Angka 5 diasosiasikan dengan rasa ingin tahu, kebebasan, dan pengalaman baru. Tantangannya adalah menemukan keseimbangan antara ruang pribadi dan konsistensi.'],
+6:['The Nurturer','Angka 6 sering dikaitkan dengan kepedulian, tanggung jawab, dan kehangatan. Tantangannya adalah merawat diri sendiri sama baiknya dengan merawat orang lain.'],
+7:['The Seeker','Angka 7 melambangkan perenungan, rasa ingin tahu, dan pencarian makna. Tantangannya adalah tidak memendam semuanya sendirian dan memberi kesempatan untuk dipercaya.'],
+8:['The Achiever','Angka 8 diasosiasikan dengan tekad, daya tahan, dan orientasi pada tujuan. Tantangannya adalah mengizinkan diri untuk rentan dan menerima dukungan.'],
+9:['The Humanist','Angka 9 melambangkan empati, keluasan pandang, dan kepedulian. Tantangannya adalah memahami bahwa melepaskan juga bisa menjadi bentuk kasih pada diri sendiri.'],
+11:['The Intuitive','Angka master 11 sering diasosiasikan dengan intuisi dan kepekaan. Tantangannya adalah membedakan intuisi dari kekhawatiran, lalu mencari kejelasan melalui komunikasi.'],
+22:['The Master Builder','Angka master 22 dikaitkan dengan visi besar dan kemampuan membangun sesuatu secara bertahap. Tantangannya adalah tidak membebani diri dengan tuntutan untuk selalu kuat.'],
+33:['The Compassionate','Angka master 33 diasosiasikan dengan welas asih dan kepedulian. Tantangannya adalah menjaga batas yang sehat agar kebaikan tidak berubah menjadi pengorbanan diri.']};
+const setResult=(id,v)=>{$(id).textContent=v};
+function countUp(el,to){
+  if(RM){el.textContent=to;return}
+  const t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/1700);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0);
+}
 
-  function loadDraft() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const data = JSON.parse(raw);
-      ['birthDate','displayName'].concat(textIds).forEach(id => {
-        if (data[id] !== undefined) document.getElementById(id).value = data[id];
-      });
-    } catch (err) { /* Mulai dengan formulir kosong. */ }
-  }
+/* ---------- submit (endpoint & payload unchanged) ---------- */
+async function submitReflection(lifePath,readingTitle){
+  const data=getFormData();data.lifePath=lifePath;data.readingTitle=readingTitle;data.consent=true;data.submittedAt=new Date().toISOString();
+  try{
+    const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    if(!r.ok){console.error('Pengiriman refleksi gagal:',r.status);return false}
+    return true;
+  }catch(e){console.error('Gagal mengirim refleksi:',e);return false}
+}
 
-  function clearDraft() {
-    try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
-  }
-
-  function attemptNext(fromStep, toStep) {
-    const nudge = document.getElementById('nudge-' + fromStep);
-    if (fromStep === 1) {
-      const date = document.getElementById('birthDate');
-      if (!date.value) { nudge.classList.add('show'); date.focus(); return; }
-      if (new Date(date.value + 'T00:00:00') > new Date()) { nudge.textContent = 'Tanggal lahir tidak boleh berada di masa depan.'; nudge.classList.add('show'); date.focus(); return; }
-    } else {
-      const id = 'q' + (fromStep - 1);
-      const field = document.getElementById(id);
-      if (!field.value.trim()) { nudge.classList.add('show'); field.focus(); return; }
+async function generateResult(){
+  const date=$('birthDate').value;
+  if(!date){goToStep(1);return}
+  if(!$('consent').checked){$('nudge-consent').classList.add('show');return}
+  $('nudge-consent').classList.remove('show');
+  const required=[['q1','nudge-2',2],['q2','nudge-3',3],['q3','nudge-4',4],['q4','nudge-5',5],['q5','nudge-6',6],['q6','nudge-7',6]];
+  for(const [id,n,step] of required){
+    const f=$(id);
+    if(!f.value.trim()){
+      if(currentStep!==step)goToStep(step);
+      setTimeout(()=>{$(n).classList.add('show');f.focus()},400);
+      return;
     }
-    if (nudge) nudge.classList.remove('show');
-    saveDraft();
-    goToStep(toStep);
   }
+  const lifePath=calculateLifePath(date);
+  const reading=readings[lifePath]||readings[reduceNumber(lifePath)];
+  const name=$('displayName').value.trim(),firstName=name?name+', ':'';
+  const v=id=>$(id).value.trim();
+  setResult('result-life-title',reading[0]);
+  setResult('result-numerology',firstName+reading[1]);
+  setResult('result-personality','Dari caramu mengambil keputusan, tampak bahwa kamu menggambarkan dirimu sebagai seseorang yang: '+v('q1')+' Ini bisa menjadi petunjuk untuk memahami cara berpikirmu, bukan label yang membatasi dirimu.');
+  setResult('result-emotion','Saat menghadapi kekecewaan, kamu bercerita bahwa: '+v('q2')+' Mengenali respons ini bisa membantumu memahami apa yang kamu butuhkan ketika keadaan terasa berat.');
+  setResult('result-connection',v('q3')+' Hal yang membuat koneksi itu terasa berarti bagimu adalah: '+v('q4')+' Kita tidak bisa mengetahui isi hati orang lain dari angka atau perasaan saja, tetapi kamu bisa mengenali apa yang hubungan itu bangkitkan dalam dirimu.');
+  setResult('result-heart','Dalam hubungan, kamu berharap: '+v('q5')+' Dan kamu ingin tetap menjaga: '+v('q6')+' Semoga harapan itu berjalan beriringan dengan rasa aman, saling menghargai, dan pilihan dari kedua pihak.');
+  setResult('result-quote','“'+(name?name+', ':'')+'kamu boleh membuka hati tanpa kehilangan tempat untuk pulang kepada dirimu sendiri.”');
+  $('result-life-path').textContent='0';
+  saveDraft();
+  const sent=await submitReflection(lifePath,reading[0]);
+  goToStep(7);
+  setTimeout(()=>{countUp($('result-life-path'),lifePath);if(!RM)burst()},RM?0:700);
+  const sn=$('saved-note');
+  sn.textContent=sent?'Refleksimu sudah dikirim. Terima kasih sudah meluangkan waktu untuk dirimu sendiri.':'Hasil refleksimu tampil di sini, tetapi pengiriman belum berhasil. Kamu bisa mencoba lagi nanti.';
+  setTimeout(()=>sn.classList.add('show'),1500);
+}
 
-  function goToStep(step) {
-    if (step === currentStep) return;
-    const current = document.getElementById('step-' + currentStep);
-    const next = document.getElementById('step-' + step);
-    current.classList.remove('active');
-    current.classList.add('exit');
-    setTimeout(() => {
-      current.classList.remove('exit');
-      current.style.display = 'none';
-      next.style.display = 'block';
-      void next.offsetWidth;
-      next.classList.add('active');
-      currentStep = step;
-      document.getElementById('progress').style.width = ((step / totalSteps) * 100) + '%';
-      const focusable = next.querySelector('input, textarea');
-      if (focusable) setTimeout(() => focusable.focus(), 350);
-      saveDraft();
-      window.scrollTo({top:0,behavior:'smooth'});
-    }, 280);
-  }
+function newJournal(){
+  document.querySelectorAll('textarea,input').forEach(f=>{if(f.type==='checkbox')f.checked=false;else f.value=''});
+  document.querySelectorAll('.nudge').forEach(n=>n.classList.remove('show'));
+  $('saved-note').classList.remove('show');
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active','exit'));
+  $('step-1').classList.add('active');currentStep=1;
+  $('progress').style.width=(100/totalSteps)+'%';
+  document.querySelectorAll('.con i').forEach((d,k)=>d.classList.toggle('on',k===0));
+  clearDraft();scrollTo({top:0,behavior:'smooth'});
+}
 
-  function reduceNumber(number) {
-    while (number > 9 && number !== 11 && number !== 22 && number !== 33) {
-      number = String(number).split('').reduce((sum, digit) => sum + Number(digit), 0);
-    }
-    return number;
-  }
-
-  function calculateLifePath(dateString) {
-    const digits = dateString.replace(/-/g, '').split('').reduce((sum, digit) => sum + Number(digit), 0);
-    return reduceNumber(digits);
-  }
-
-  const readings = {
-    1: ['The Initiator','Angka 1 sering diasosiasikan dengan kemandirian, keberanian memulai, dan dorongan untuk menentukan arah sendiri. Tantangannya adalah memberi ruang bagi bantuan dan kedekatan.'],
-    2: ['The Harmonizer','Angka 2 melambangkan kepekaan, kerja sama, dan kebutuhan akan hubungan yang seimbang. Tantangannya adalah tetap menyuarakan kebutuhan diri, bukan hanya menjaga perasaan orang lain.'],
-    3: ['The Communicator','Angka 3 dikaitkan dengan ekspresi, kreativitas, dan kehangatan. Tantangannya adalah memberi tempat bagi perasaan yang lebih dalam, bukan hanya yang mudah diungkapkan.'],
-    4: ['The Builder','Angka 4 melambangkan kestabilan, ketekunan, dan kebutuhan akan fondasi yang jelas. Tantangannya adalah tetap lentur ketika hidup tidak berjalan sesuai rencana.'],
-    5: ['The Explorer','Angka 5 diasosiasikan dengan rasa ingin tahu, kebebasan, dan pengalaman baru. Tantangannya adalah menemukan keseimbangan antara ruang pribadi dan konsistensi.'],
-    6: ['The Nurturer','Angka 6 sering dikaitkan dengan kepedulian, tanggung jawab, dan kehangatan. Tantangannya adalah merawat diri sendiri sama baiknya dengan merawat orang lain.'],
-    7: ['The Seeker','Angka 7 melambangkan perenungan, rasa ingin tahu, dan pencarian makna. Tantangannya adalah tidak memendam semuanya sendirian dan memberi kesempatan untuk dipercaya.'],
-    8: ['The Achiever','Angka 8 diasosiasikan dengan tekad, daya tahan, dan orientasi pada tujuan. Tantangannya adalah mengizinkan diri untuk rentan dan menerima dukungan.'],
-    9: ['The Humanist','Angka 9 melambangkan empati, keluasan pandang, dan kepedulian. Tantangannya adalah memahami bahwa melepaskan juga bisa menjadi bentuk kasih pada diri sendiri.'],
-    11: ['The Intuitive','Angka master 11 sering diasosiasikan dengan intuisi dan kepekaan. Tantangannya adalah membedakan intuisi dari kekhawatiran, lalu mencari kejelasan melalui komunikasi.'],
-    22: ['The Master Builder','Angka master 22 dikaitkan dengan visi besar dan kemampuan membangun sesuatu secara bertahap. Tantangannya adalah tidak membebani diri dengan tuntutan untuk selalu kuat.'],
-    33: ['The Compassionate','Angka master 33 diasosiasikan dengan welas asih dan kepedulian. Tantangannya adalah menjaga batas yang sehat agar kebaikan tidak berubah menjadi pengorbanan diri.']
-  };
-
-  function setResult(id, value) {
-    document.getElementById(id).textContent = value;
-  }
-
-  async function submitReflection(lifePath, readingTitle) {
-    const data = getFormData();
-    data.lifePath = lifePath;
-    data.readingTitle = readingTitle;
-    data.consent = true;
-    data.submittedAt = new Date().toISOString();
-    try {
-      const response = await fetch('/api/submit', {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify(data)
-      });
-      if (!response.ok) { console.error('Pengiriman refleksi gagal:', response.status); return false; }
-      return true;
-    } catch (err) { console.error('Gagal mengirim refleksi:', err); return false; }
-  }
-
-  async function generateResult() {
-    const date = document.getElementById('birthDate').value;
-    if (!date) { goToStep(1); return; }
-    if (!document.getElementById('consent').checked) { document.getElementById('nudge-consent').classList.add('show'); return; }
-    document.getElementById('nudge-consent').classList.remove('show');
-    const required = [
-      ['q1','nudge-2'],['q2','nudge-3'],['q3','nudge-4'],
-      ['q4','nudge-5'],['q5','nudge-6'],['q6','nudge-7']
-    ];
-    for (const item of required) {
-      const field = document.getElementById(item[0]);
-      if (!field.value.trim()) {
-        const step = item[0] === 'q1' ? 2 : item[0] === 'q2' ? 3 : item[0] === 'q3' ? 4 : item[0] === 'q4' ? 5 : 6;
-        if (currentStep !== step) goToStep(step);
-        setTimeout(() => { document.getElementById(item[1]).classList.add('show'); field.focus(); }, 320);
-        return;
-      }
-    }
-    const lifePath = calculateLifePath(date);
-    const reading = readings[lifePath] || readings[reduceNumber(lifePath)];
-    const name = document.getElementById('displayName').value.trim();
-    const firstName = name ? name + ', ' : '';
-    const personality = document.getElementById('q1').value.trim();
-    const emotion = document.getElementById('q2').value.trim();
-    const person = document.getElementById('q3').value.trim();
-    const attraction = document.getElementById('q4').value.trim();
-    const hope = document.getElementById('q5').value.trim();
-    const selfCare = document.getElementById('q6').value.trim();
-
-    setResult('result-life-path', 'Life Path ' + lifePath);
-    setResult('result-life-title', reading[0]);
-    setResult('result-numerology', firstName + reading[1]);
-    setResult('result-personality', 'Dari caramu mengambil keputusan, tampak bahwa kamu menggambarkan dirimu sebagai seseorang yang: ' + personality + ' Ini bisa menjadi petunjuk untuk memahami cara berpikirmu, bukan label yang membatasi dirimu.');
-    setResult('result-emotion', 'Saat menghadapi kekecewaan, kamu bercerita bahwa: ' + emotion + ' Mengenali respons ini bisa membantumu memahami apa yang kamu butuhkan ketika keadaan terasa berat.');
-    setResult('result-connection', person + ' Hal yang membuat koneksi itu terasa berarti bagimu adalah: ' + attraction + ' Kita tidak bisa mengetahui isi hati orang lain dari angka atau perasaan saja, tetapi kamu bisa mengenali apa yang hubungan itu bangkitkan dalam dirimu.');
-    setResult('result-heart', 'Dalam hubungan, kamu berharap: ' + hope + ' Dan kamu ingin tetap menjaga: ' + selfCare + ' Semoga harapan itu berjalan beriringan dengan rasa aman, saling menghargai, dan pilihan dari kedua pihak.');
-    setResult('result-quote', '“' + (name ? name + ', ' : '') + 'kamu boleh membuka hati tanpa kehilangan tempat untuk pulang kepada dirimu sendiri.”');
-
-    saveDraft();
-    const sent = await submitReflection(lifePath, reading[0]);
-    goToStep(7);
-    const savedNote = document.getElementById('saved-note');
-    savedNote.textContent = sent
-      ? 'Refleksimu sudah dikirim. Terima kasih sudah meluangkan waktu untuk dirimu sendiri.'
-      : 'Hasil refleksimu tampil di sini, tetapi pengiriman belum berhasil. Kamu bisa mencoba lagi nanti.';
-    setTimeout(() => savedNote.classList.add('show'), 500);
-  }
-
-  async function newJournal() {
-    document.querySelectorAll('textarea, input').forEach(field => { if (field.type === 'checkbox') field.checked = false; else field.value = ''; });
-    document.querySelectorAll('.nudge').forEach(nudge => nudge.classList.remove('show'));
-    document.getElementById('saved-note').classList.remove('show');
-    document.querySelectorAll('.step').forEach(step => { step.classList.remove('active'); step.style.display = 'none'; });
-    const first = document.getElementById('step-1');
-    first.style.display = 'block';
-    first.classList.add('active');
-    document.getElementById('progress').style.width = (100 / totalSteps) + '%';
-    currentStep = 1;
-    clearDraft();
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-
-  loadDraft();
+loadDraft();
 </script>
 </body>
 </html>
