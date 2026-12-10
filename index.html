@@ -1607,6 +1607,12 @@
         }
 
 
+        const desiredPerson =
+            document
+                .getElementById('q1')
+                .value
+                .trim();
+
         let direction =
             document
                 .getElementById('q4')
@@ -1622,7 +1628,7 @@
 
 
         if (!direction) {
-            direction = "kehidupan yang terasa lebih selaras dengan diriku";
+            direction = "bersikap jujur pada perasaanku sambil menghargai diriku dan orang lain";
         }
 
 
@@ -1637,7 +1643,7 @@
 
         document
             .getElementById('result-direction')
-            .innerText = direction;
+            .innerText = desiredPerson || "Seseorang yang hadir dengan tulus dan saling memilih.";
 
 
         document
