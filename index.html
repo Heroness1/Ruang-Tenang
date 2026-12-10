@@ -6,9 +6,9 @@
 <title>Ruang Tenang — Numerologi & Refleksi Diri</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,900;1,6..96,400;1,6..96,900&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--g:#d9bb78;--g2:#fff1c4;--iv:#f3eee4;--mu:#a9a399;--bg:#06050c;--d:'Bodoni Moda','Didot','Playfair Display',serif;--s:'Jost',system-ui,sans-serif}
+:root{--g:#d9bb78;--g2:#fff1c4;--iv:#f3eee4;--mu:#a9a399;--bg:#06050c;--d:'Lora',Georgia,serif;--s:'Inter',system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{min-height:100vh;color:var(--iv);font:400 15px/1.8 var(--s);overflow-x:hidden;background:radial-gradient(ellipse at 50% -10%,#1d1338,transparent 60%),radial-gradient(ellipse at 50% 110%,#2b1326,transparent 55%),var(--bg)}
@@ -64,10 +64,13 @@ body{min-height:100vh;color:var(--iv);font:400 15px/1.8 var(--s);overflow-x:hidd
 .title em{color:var(--g2);font-weight:400}
 .desc{color:var(--mu);max-width:54ch}.desc p+p{margin-top:10px}
 .q{display:block;margin-top:30px;font:italic 400 clamp(17px,3.8vw,21px)/1.6 var(--d);color:var(--iv)}
-input[type=date],input[type=text],textarea{width:100%;margin-top:12px;padding:14px;border:0;border-bottom:1px solid rgba(217,187,120,.4);border-radius:0;background:rgba(255,255,255,.035);color:var(--iv);font:400 16px/1.7 var(--s);color-scheme:dark;transition:.4s}
+input[type=text],textarea,.date-select{width:100%;margin-top:12px;padding:14px;border:1px solid rgba(217,187,120,.28);border-radius:4px;background:rgba(255,255,255,.045);color:var(--iv);font:400 15px/1.6 var(--s);transition:.3s}
+.date-fields{display:grid;grid-template-columns:.85fr 1.45fr 1fr;gap:9px;margin-top:12px}
+.date-select{margin-top:0;min-width:0;appearance:auto;color-scheme:dark}
 textarea{min-height:132px;resize:vertical}
-input:focus,textarea:focus{outline:0;background:rgba(217,187,120,.07);border-bottom-color:var(--g2);box-shadow:0 16px 30px -20px var(--g)}
-::placeholder{color:#6f6a72}
+input:focus,textarea:focus,.date-select:focus{outline:0;background:rgba(217,187,120,.07);border-color:var(--g2);box-shadow:0 0 0 2px rgba(217,187,120,.1)}
+::placeholder{color:#9a9388}
+@media(max-width:380px){.date-fields{gap:6px}.date-select{padding:12px 8px;font-size:14px}}
 .lbl{display:block;margin-top:20px;font-size:13px;color:var(--mu)}
 .nudge{display:none;margin-top:8px;font-size:13px;color:#eaa58b}.nudge.show{display:block;animation:rise .4s both}
 .chk{display:flex;gap:12px;align-items:flex-start;margin-top:26px;font-size:13px;line-height:1.7;color:var(--mu)}.chk input{margin-top:5px;accent-color:var(--g)}
@@ -118,8 +121,12 @@ blockquote::before{content:"“";position:absolute;top:-6px;left:50%;transform:t
         <h2 class="title">Setiap perjalanan punya<br><em>angka permulaannya.</em></h2>
         <div class="desc"><p>Mulailah dari tanggal lahirmu. Dalam numerologi, angka tanggal lahir sering digunakan sebagai simbol untuk membaca tema perjalanan dan kecenderungan diri.</p><p>Anggap ini sebagai pengalaman refleksi yang ringan. Tidak ada jawaban benar atau salah.</p></div>
         <div>
-          <label for="birthDate" class="q">Kapan kamu dilahirkan?</label>
-          <input id="birthDate" type="date">
+          <span class="q">Kapan kamu dilahirkan?</span>
+          <div class="date-fields" aria-label="Tanggal lahir">
+            <select id="birthDay" class="date-select" aria-label="Tanggal"><option value="">Tanggal</option></select>
+            <select id="birthMonth" class="date-select" aria-label="Bulan"><option value="">Bulan</option></select>
+            <select id="birthYear" class="date-select" aria-label="Tahun"><option value="">Tahun</option></select>
+          </div>
           <label for="displayName" class="lbl">Nama panggilan (opsional)</label>
           <input id="displayName" type="text" maxlength="60" placeholder="Ingin dipanggil apa?">
           <p id="nudge-1" class="nudge">Masukkan tanggal lahirmu untuk melihat angka Life Path.</p>
@@ -219,6 +226,23 @@ blockquote::before{content:"“";position:absolute;top:-6px;left:50%;transform:t
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let currentStep=1,px=0,py=0;
+const monthNames=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+for(let d=1;d<=31;d++)$('birthDay').add(new Option(String(d),String(d).padStart(2,'0')));
+monthNames.forEach((m,i)=>$('birthMonth').add(new Option(m,String(i+1).padStart(2,'0'))));
+for(let y=new Date().getFullYear();y>=1920;y--)$('birthYear').add(new Option(String(y),String(y)));
+function readBirthDate(){
+  const d=$('birthDay').value,m=$('birthMonth').value,y=$('birthYear').value;
+  if(!d||!m||!y)return '';
+  const date=new Date(Number(y),Number(m)-1,Number(d));
+  if(date.getFullYear()!==Number(y)||date.getMonth()!==Number(m)-1||date.getDate()!==Number(d))return '';
+  return y+'-'+m+'-'+d;
+}
+function setBirthDate(iso){
+  if(!iso)return;
+  const match=iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!match)return;
+  $('birthYear').value=match[1];$('birthMonth').value=match[2];$('birthDay').value=match[3];
+}
 const totalSteps=7,STORAGE_KEY='ruang-tenang:latest',textIds=['q1','q2','q3','q4','q5','q6'];
 
 /* ---------- intro: masthead, zodiac ring, progress stars ---------- */
@@ -253,18 +277,18 @@ function draw(t){
 requestAnimationFrame(draw);
 
 /* ---------- draft storage ---------- */
-function getFormData(){const d={birthDate:$('birthDate').value,displayName:$('displayName').value.trim()};textIds.forEach(id=>d[id]=$(id).value.trim());return d}
+function getFormData(){const d={birthDate:readBirthDate(),displayName:$('displayName').value.trim()};textIds.forEach(id=>d[id]=$(id).value.trim());return d}
 function saveDraft(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(getFormData()))}catch(e){console.error('Gagal menyimpan draf:',e)}}
-function loadDraft(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return;const d=JSON.parse(raw);['birthDate','displayName'].concat(textIds).forEach(id=>{if(d[id]!==undefined)$(id).value=d[id]})}catch(e){}}
+function loadDraft(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return;const d=JSON.parse(raw);if(d.birthDate)setBirthDate(d.birthDate);['displayName'].concat(textIds).forEach(id=>{if(d[id]!==undefined)$(id).value=d[id]})}catch(e){}}
 function clearDraft(){try{localStorage.removeItem(STORAGE_KEY)}catch(e){}}
 
 /* ---------- navigation ---------- */
 function attemptNext(from,to){
   const nudge=$('nudge-'+from);
   if(from===1){
-    const date=$('birthDate');
-    if(!date.value){nudge.classList.add('show');date.focus();return}
-    if(new Date(date.value+'T00:00:00')>new Date()){nudge.textContent='Tanggal lahir tidak boleh berada di masa depan.';nudge.classList.add('show');date.focus();return}
+    const date=readBirthDate();
+    if(!date){nudge.textContent='Pilih tanggal, bulan, dan tahun lahir yang benar.';nudge.classList.add('show');$('birthDay').focus();return}
+    if(new Date(date+'T00:00:00')>new Date()){nudge.textContent='Tanggal lahir tidak boleh berada di masa depan.';nudge.classList.add('show');$('birthYear').focus();return}
   }else{
     const f=$('q'+(from-1));
     if(!f.value.trim()){nudge.classList.add('show');f.focus();return}
@@ -279,7 +303,7 @@ function goToStep(step){
     a.classList.remove('active','exit');b.classList.add('active');currentStep=step;
     $('progress').style.width=(step/totalSteps*100)+'%';
     document.querySelectorAll('.con i').forEach((d,k)=>d.classList.toggle('on',k<step));
-    const f=b.querySelector('input,textarea');if(f&&step<7)setTimeout(()=>f.focus({preventScroll:true}),500);
+    const f=b.querySelector('input,textarea,select');if(f&&step<7)setTimeout(()=>f.focus({preventScroll:true}),500);
     saveDraft();scrollTo({top:0,behavior:'smooth'});
   },RM?0:330);
 }
@@ -319,7 +343,7 @@ async function submitReflection(lifePath,readingTitle){
 }
 
 async function generateResult(){
-  const date=$('birthDate').value;
+  const date=readBirthDate();
   if(!date){goToStep(1);return}
   if(!$('consent').checked){$('nudge-consent').classList.add('show');return}
   $('nudge-consent').classList.remove('show');
@@ -354,7 +378,7 @@ async function generateResult(){
 }
 
 function newJournal(){
-  document.querySelectorAll('textarea,input').forEach(f=>{if(f.type==='checkbox')f.checked=false;else f.value=''});
+  document.querySelectorAll('textarea,input,select').forEach(f=>{if(f.type==='checkbox')f.checked=false;else f.value=''});
   document.querySelectorAll('.nudge').forEach(n=>n.classList.remove('show'));
   $('saved-note').classList.remove('show');
   document.querySelectorAll('.step').forEach(s=>s.classList.remove('active','exit'));
