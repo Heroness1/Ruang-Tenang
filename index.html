@@ -952,8 +952,9 @@
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify(data)
       });
-      if (!response.ok) console.error('Pengiriman refleksi gagal:', response.status);
-    } catch (err) { console.error('Gagal mengirim refleksi:', err); }
+      if (!response.ok) { console.error('Pengiriman refleksi gagal:', response.status); return false; }
+      return true;
+    } catch (err) { console.error('Gagal mengirim refleksi:', err); return false; }
   }
 
   async function generateResult() {
@@ -995,9 +996,13 @@
     setResult('result-quote', '“' + (name ? name + ', ' : '') + 'kamu boleh membuka hati tanpa kehilangan tempat untuk pulang kepada dirimu sendiri.”');
 
     saveDraft();
-    await submitReflection(lifePath, reading[0]);
+    const sent = await submitReflection(lifePath, reading[0]);
     goToStep(7);
-    setTimeout(() => document.getElementById('saved-note').classList.add('show'), 500);
+    const savedNote = document.getElementById('saved-note');
+    savedNote.textContent = sent
+      ? 'Refleksimu sudah dikirim. Terima kasih sudah meluangkan waktu untuk dirimu sendiri.'
+      : 'Hasil refleksimu tampil di sini, tetapi pengiriman belum berhasil. Kamu bisa mencoba lagi nanti.';
+    setTimeout(() => savedNote.classList.add('show'), 500);
   }
 
   async function newJournal() {
