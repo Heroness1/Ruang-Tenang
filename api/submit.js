@@ -52,18 +52,18 @@ export default async function handler(req, res) {
     });
 
     const message = [
-        '🌿 Refleksi baru — Ruang Tenang',
+        '🌿 Refleksi hubungan — Ruang Tenang',
         `🕒 ${when}`,
         '',
-        `1) Yang terasa berat:\n${clip(q1) || '(tidak diisi)'}`,
+        `1) Sosok yang diinginkan:\n${clip(q1) || '(tidak diisi)'}`,
         '',
-        `2) Keinginan asli vs ekspektasi:\n${clip(q2) || '(tidak diisi)'}`,
+        `2) Hal yang membuat tertarik:\n${clip(q2) || '(tidak diisi)'}`,
         '',
-        `3) Yang ingin dijaga/dibangun:\n${clip(q3) || '(tidak diisi)'}`,
+        `3) Hubungan yang diinginkan:\n${clip(q3) || '(tidak diisi)'}`,
         '',
-        `4) Arah yang dipilih:\n${clip(direction || q4) || '(tidak diisi)'}`,
+        `4) Sikap terhadap perasaan ini:\n${clip(direction || q4) || '(tidak diisi)'}`,
         '',
-        `5) Langkah kecil pertama:\n${clip(nextStep || q5) || '(tidak diisi)'}`
+        `5) Langkah berikutnya untuk diri sendiri:\n${clip(nextStep || q5) || '(tidak diisi)'}`
     ].join('\n');
 
     try {
