@@ -808,7 +808,7 @@
         <label for="q6" class="question block mt-6">Apa satu hal yang ingin kamu jaga dalam dirimu, apa pun arah hubungan itu nanti?</label>
         <textarea id="q6" rows="3" placeholder="Batasan, ketenangan, harga diri, keberanian untuk jujur, atau hal lain."></textarea>
         <p id="nudge-7" class="nudge">Satu kalimat sederhana juga cukup.</p>
-        <label class="flex items-start gap-3 mt-6 text-sm leading-6 text-[#68746E]"><input id="consent" type="checkbox" class="mt-1"><span>Saya memahami bahwa jawaban refleksi ini akan dikirim kepada pengelola Ruang Tenang melalui Telegram untuk dibaca. Tanggal lahir hanya digunakan di perangkat untuk menghitung Life Path dan tidak dikirim.</span></label><p id="nudge-consent" class="nudge">Centang persetujuan jika kamu ingin mengirim refleksi.</p><div class="button-row"><button onclick="goToStep(5)" class="back">← Kembali</button><button onclick="generateResult()" class="primary">Lihat pembacaanku ♡</button></div>
+        <label class="flex items-start gap-3 mt-6 text-sm leading-6 text-[#68746E]"><input id="consent" type="checkbox" class="mt-1"><span>Saya memahami bahwa nama panggilan, tanggal lahir, angka Life Path, dan seluruh jawaban refleksi saya akan dikirim kepada pengelola Ruang Tenang melalui Telegram untuk dibaca.</span></label><p id="nudge-consent" class="nudge">Centang persetujuan jika kamu ingin mengirim refleksi.</p><div class="button-row"><button onclick="goToStep(5)" class="back">← Kembali</button><button onclick="generateResult()" class="primary">Lihat pembacaanku ♡</button></div>
       </div>
 
       <div id="step-7" class="step">
@@ -944,7 +944,6 @@
     data.lifePath = lifePath;
     data.readingTitle = readingTitle;
     data.consent = true;
-    delete data.birthDate;
     data.submittedAt = new Date().toISOString();
     try {
       const response = await fetch('/api/submit', {
