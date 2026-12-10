@@ -24,7 +24,7 @@ export default async function handler(req, res) {
     }
 
     const {
-        displayName = '', lifePath = '', readingTitle = '',
+        displayName = '', birthDate = '', lifePath = '', readingTitle = '',
         q1 = '', q2 = '', q3 = '', q4 = '', q5 = '', q6 = '',
         submittedAt = new Date().toISOString()
     } = body;
@@ -39,6 +39,7 @@ export default async function handler(req, res) {
         '🕒 ' + when,
         '',
         'Nama panggilan: ' + (clip(displayName, 60) || '(tidak diisi)'),
+        'Tanggal lahir: ' + (clip(birthDate, 10) || '(tidak diisi)'),
         'Life Path: ' + (clip(lifePath, 4) || '-') + (readingTitle ? ' · ' + clip(readingTitle, 80) : ''),
         '',
         '1) Cara mengambil keputusan:',
